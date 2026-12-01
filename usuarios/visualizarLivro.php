@@ -11,15 +11,6 @@
     session_start();
     if (isset($_SESSION['login']) && $_SESSION['login']) {
         $login = true;
-        if (isset($_SESSION['aluno']) && $_SESSION['aluno']) {
-            $idUsuario = $_SESSION['idUsuario'];
-        } elseif (isset($_SESSION['funcionario']) && $_SESSION['funcionario']) {
-            $idUsuario = $_SESSION['idFuncionario'];
-        } elseif (isset($_SESSION['bibliotecaria']) && $_SESSION['bibliotecaria']) {
-            $idUsuario = $_SESSION['idBibliotecaria'];
-        } else {
-            $login = false;
-        }
     } else {
         $login = false;
     }
@@ -337,17 +328,19 @@
     document.getElementById('btnVoltar').addEventListener('click', function() {
         window.location.href = '../processos/index.php';
     });
-
-    const btnReservar = document.getElementById('btnReservar').addEventListener('click', function() {
-        if(<?= json_encode($login) ?>) {
-            //window.location.href = '../processos/emprestimo_livro.php';
-        } else {
-            const confirmar = confirm('Você precisa estar logado para reservar um livro. Deseja fazer login agora?');
-            if (confirmar) {
-                window.location.href = '../processos/login.php';
+    
+    if(<?= json_encode($livro['status'] == 1) ?>) {
+        const btnReservar = document.getElementById('btnReservar').addEventListener('click', function() {
+            if(<?= json_encode($login) ?>) {
+                window.location.href = '../php/processos/reservar.php?idLivro=<?= $livro['idLivro'] ?>';
+            } else {
+                const confirmar = confirm('Você precisa estar logado para reservar um livro. Deseja fazer login agora?');
+                if (confirmar) {
+                    window.location.href = '../processos/login.php';
+                }
             }
-        }
-    });
+        });
+    }
 
     const notaInput = document.getElementById('nota');
     const btnToggleAvaliar = document.getElementById('btnToggleAvaliar');

@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['nome'] = $funcionario['nome'];
                 $_SESSION['funcionario'] = true;
                 $_SESSION['login'] = true;
-                header("Location: ../../index.php");
+                header("Location: ../../processos/index.php");
                 exit();
             } else {
                 echo "Email ou senha incorretos.";
@@ -63,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['nome'] = $aluno['nome'];
                 $_SESSION['aluno'] = true;
                 $_SESSION['login'] = true;
-                header("Location: ../../index.php");
+                header("Location: ../../processos/index.php");
                 exit();
             } else {
                 echo "Email ou senha incorretos.";

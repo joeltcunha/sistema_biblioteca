@@ -43,7 +43,7 @@
         <h2 class="page-title">Reserva efetuada com sucesso</h2>
         <p>Sua reserva foi feita, a confirmação e mais informações serão enviadas para seu e-mail.</p>
         <div class="msg-action">
-            <button type="button" class="btn-blue" onclick="window.location.href='../index.php'">Voltar ao Início</button>
+            <button type="button" class="btn-blue" onclick="window.location.href='../processos/index.php'">Voltar ao Início</button>
         </div>
     </div>
 </main>

@@ -14,8 +14,50 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     header("Location: ../processos/login.php");
     exit();
 }
+
+$idUsuario = null;
+$idFuncionario = null;
+
+if (isset($_SESSION['aluno']) && $_SESSION['aluno']) {
+        $idUsuario = $_SESSION['idUsuario'];
+    } elseif (isset($_SESSION['funcionario']) && $_SESSION['funcionario']) {
+        $idFuncionario = $_SESSION['idFuncionario'];
+    } else{
+        header("Location: ../processos/login.php");
+        exit();
+    }
+
+include("../php/includes/conexao.php");
+try {
+    $conn = conectar();
+    $sql = "SELECT  
+            H.tipo_interacao, MAX(H.createdAt) AS data_interacao, L.idLivro, L.titulo, L.descricao, L.capa_url,
+            GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
+            GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
+            FROM Historico_Usuario_Livros H
+            INNER JOIN Livros L ON H.idLivro = L.idLivro
+            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
+            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
+            LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
+            LEFT JOIN Genero G ON GL.idGenero = G.idGenero
+            WHERE (H.idUsuario = ? OR H.idCadastroFuncionarios = ?) AND H.tipo_interacao IN ('Favoritado', 'Avaliado', 'Reservado')
+            GROUP BY H.tipo_interacao, L.idLivro, L.titulo, L.descricao, L.capa_url
+            ORDER BY data_interacao DESC";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ii", $idUsuario, $idFuncionario);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $historico_por_tipo = [];
+    while ($linha = $result->fetch_assoc()) {
+    $tipo = $linha['tipo_interacao'];
+    $historico_por_tipo[$tipo][] = $linha;
+    }
+    $stmt->close();
+    $conn->close();
+} catch (Exception $e) {
+    echo "Erro: " . $e->getMessage();
+}
 ?>
-<!-- Cabeçalho -->
 <header>
     <div class="header-left">
         <img src="../imgs/Ellipse%203.png" alt="Logo EEMLMB" class="logo">
@@ -43,204 +85,47 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     </div>
 </header>
 
-<!-- Conteúdo Principal -->
 <main>
+<section id="minha-estante">
     <h2 class="page-title">Minha Estante</h2>
 
-    <!-- Seção Favoritos -->
-    <h3 class="section-subtitle">Favoritos</h3>
-    <div class="books-grid">
-        <div class="book-card">
-            <h4 class="book-card-title">A Hora da Estrela</h4>
-            <img src="https://m.media-amazon.com/images/I/81075O27V+L._AC_UF1000,1000_QL80_.jpg" alt="A Hora da Estrela" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Clarice Lispector</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
+    <?php if (empty($historico_por_tipo)): ?>
+        <p>Você ainda não possui interações registradas.</p>
+    <?php else: ?>
+        <?php 
+            $titulos_secao = [
+                'Favoritado' => 'Livros Favoritados',
+                'Avaliado' => 'Livros Avaliados',
+                'Reservado' => 'Livros Reservados'
+            ];
+        ?>
 
-        <div class="book-card">
-            <h4 class="book-card-title">O Cortiço</h4>
-            <img src="https://m.media-amazon.com/images/I/71rJ-e3PISL._AC_UF1000,1000_QL80_.jpg" alt="O Cortiço" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Aluísio Azevedo</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
+        <?php foreach ($historico_por_tipo as $tipo => $livros): ?>
+            <div class="historico-secao">
+                <h3 class="section-subtitle"><?= $titulos_secao[$tipo] ?? htmlspecialchars($tipo) ?></h3>
+                <div class="books-grid">
+                    <?php foreach ($livros as $livro): ?>
+                        <?php $data = date('Y-m-d', strtotime($livro['data_interacao'])); ?>
+                        <div class="book-card" data-data="<?= $data ?>">
+                            <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
+                            <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
+                            <div class="book-card-details">
+                                <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
+                                <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
+                                <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+                                <p><small>Data: <?= date('d/m/Y', strtotime($livro['data_interacao'])) ?></small></p>
+                                <a href=<?= "visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
+                            </div>
+                            <a href=<?= "visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
+                        </div>
+                        <?php endforeach; ?>
+                </div>
             </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Quarto de Despejo</h4>
-            <img src="https://m.media-amazon.com/images/I/81YtQn44qGL._AC_UF1000,1000_QL80_.jpg" alt="Quarto de Despejo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Carolina Maria de Jesus</p>
-                <p><strong>Gênero:</strong> Autobiografia</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Vidas Secas</h4>
-            <img src="https://m.media-amazon.com/images/I/81j8VvD-t-L._AC_UF1000,1000_QL80_.jpg" alt="Vidas Secas" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Graciliano Ramos</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Dom Casmurro</h4>
-            <img src="https://m.media-amazon.com/images/I/815W606gWfL._AC_UF1000,1000_QL80_.jpg" alt="Dom Casmurro" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Machado de Assis</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-    </div>
-
-    <!-- Seção Reservados -->
-    <h3 class="section-subtitle">Reservados</h3>
-    <div class="books-grid">
-        <div class="book-card">
-            <h4 class="book-card-title">Capitães da Areia</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="Capitães da Areia" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Jorge Amado</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Sobrevivendo ao Racismo</h4>
-            <img src="https://m.media-amazon.com/images/I/71WpBfZlufL._AC_UF1000,1000_QL80_.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Silvio Almeida</p>
-                <p><strong>Gênero:</strong> Ensaios</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Ideias para Adiar o Fim do Mundo</h4>
-            <img src="https://m.media-amazon.com/images/I/71N1429v+HL._AC_UF1000,1000_QL80_.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Ailton Krenak</p>
-                <p><strong>Gênero:</strong> Ensaios</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Vidas Secas</h4>
-            <img src="https://m.media-amazon.com/images/I/81j8VvD-t-L._AC_UF1000,1000_QL80_.jpg" alt="Vidas Secas" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Graciliano Ramos</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">A Hora da Estrela</h4>
-            <img src="https://m.media-amazon.com/images/I/81075O27V+L._AC_UF1000,1000_QL80_.jpg" alt="A Hora da Estrela" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Clarice Lispector</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-    </div>
-
-    <!-- Seção Avaliados -->
-    <h3 class="section-subtitle">Avaliados</h3>
-    <div class="books-grid">
-        <div class="book-card">
-            <h4 class="book-card-title">Quarto de Despejo</h4>
-            <img src="https://m.media-amazon.com/images/I/81YtQn44qGL._AC_UF1000,1000_QL80_.jpg" alt="Quarto de Despejo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Carolina Maria de Jesus</p>
-                <p><strong>Gênero:</strong> Autobiografia</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Sentimento do Mundo</h4>
-            <img src="https://m.media-amazon.com/images/I/71u-pX9pA5L._AC_UF1000,1000_QL80_.jpg" alt="Sentimento do Mundo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Carlos Drummond de Andrade</p>
-                <p><strong>Gênero:</strong> Poesia</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Senhora</h4>
-            <img src="https://m.media-amazon.com/images/I/81cO1U0r6GL._AC_UF1000,1000_QL80_.jpg" alt="Senhora" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> José de Alencar</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Dom Casmurro</h4>
-            <img src="https://m.media-amazon.com/images/I/815W606gWfL._AC_UF1000,1000_QL80_.jpg" alt="Dom Casmurro" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Machado de Assis</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">O Cortiço</h4>
-            <img src="https://m.media-amazon.com/images/I/71rJ-e3PISL._AC_UF1000,1000_QL80_.jpg" alt="O Cortiço" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Aluísio Azevedo</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <p class="read-more">Leia mais...</p>
-            </div>
-            <button type="button" class="btn-reservar-card">Reservar</button>
-        </div>
-    </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
+    </section>
 </main>
 
-<!-- Rodapé -->
 <footer>
     <div class="footer-content-wrapper">
         <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>

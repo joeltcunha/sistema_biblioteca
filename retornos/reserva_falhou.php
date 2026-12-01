@@ -43,7 +43,7 @@
         <h2 class="page-title">Resposta negativa</h2>
         <p>Algum erro ocorreu e não foi possível concluir sua reserva.</p>
         <div class="msg-action" style="position: absolute; top: 400px; right: 400px">
-            <button type="button" class="btn-blue" onclick="window.location.href='../index.php'">Voltar ao Início</button>
+            <button type="button" class="btn-blue" onclick="window.location.href='../processos/index.php'">Voltar ao Início</button>
         </div>
     </div>
 </main>

@@ -21,7 +21,7 @@
         <a href="../index.php#novidades">NOVIDADES</a>
         <a href="../index.php#top10">TOP 10</a>
         <a href="../index.php#eventos">EVENTOS</a>
-        <a href="../usuarios/visualizarLivro.php">CATEGORIAS</a>
+        <a href="../index.php#generos">GÊNEROS</a>
     </nav>
     <div class="header-right">
         <div class="user-icon">

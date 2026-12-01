@@ -11,8 +11,51 @@
 <?php
 session_start();
 if (!isset($_SESSION['login']) || !$_SESSION['login']) {
-    header("Location: ../../processos/login.php");
+    header("Location: ../processos/login.php");
     exit();
+}
+
+$idUsuario = null;
+$idFuncionario = null;
+
+if (isset($_SESSION['aluno']) && $_SESSION['aluno']) {
+        $idUsuario = $_SESSION['idUsuario'];
+    } elseif (isset($_SESSION['funcionario']) && $_SESSION['funcionario']) {
+        $idFuncionario = $_SESSION['idFuncionario'];
+    } else{
+        header("Location: ../processos/login.php");
+        exit();
+    }
+
+include("../php/includes/conexao.php");
+try {
+    $conn = conectar();
+    $sql = "SELECT  
+            H.tipo_interacao, MAX(H.createdAt) AS data_interacao, L.idLivro, L.titulo, L.descricao, L.capa_url,
+            GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
+            GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
+            FROM Historico_Usuario_Livros H
+            INNER JOIN Livros L ON H.idLivro = L.idLivro
+            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
+            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
+            LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
+            LEFT JOIN Genero G ON GL.idGenero = G.idGenero
+            WHERE (H.idUsuario = ? OR H.idCadastroFuncionarios = ?) AND H.tipo_interacao IN ('Lido', 'Pesquisado')
+            GROUP BY H.tipo_interacao, L.idLivro, L.titulo, L.descricao, L.capa_url
+            ORDER BY data_interacao DESC";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ii", $idUsuario, $idFuncionario);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $historico_por_tipo = [];
+    while ($linha = $result->fetch_assoc()) {
+    $tipo = $linha['tipo_interacao'];
+    $historico_por_tipo[$tipo][] = $linha;
+    }
+    $stmt->close();
+    $conn->close();
+} catch (Exception $e) {
+    echo "Erro: " . $e->getMessage();
 }
 ?>
 <header>
@@ -36,7 +79,6 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
                 </svg>
             </a>
         </div>
-        </div>
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer">
             <img src="../imgs/instagram%20(1).png" alt="Instagram" class="header-insta">
         </a>
@@ -44,96 +86,54 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 </header>
 
 <main>
+    <section id="historico">
     <h2 class="page-title">Histórico</h2>
 
     <div class="filter-bar">
         <label for="data-inicial">Data inicial</label>
-        <input type="text" id="data-inicial" class="filter-input" placeholder="dd/mm/aaaa">
+        <input type="date" id="data-inicial" class="filter-input" placeholder="dd/mm/aaaa">
 
         <label for="data-final">Data final</label>
-        <input type="text" id="data-final" class="filter-input" placeholder="dd/mm/aaaa">
+        <input type="date" id="data-final" class="filter-input" placeholder="dd/mm/aaaa">
 
-        <button type="button" class="btn-blue">Buscar</button>
-        <button type="button" class="btn-blue">Limpar</button>
+        <button type="button" id="btn-buscar" class="btn-blue">Buscar</button>
+        <button type="button" id="btn-limpar" class="btn-blue">Limpar</button>
     </div>
 
-    <h3 class="section-subtitle">Lidos</h3>
-    <div class="books-grid">
-        <div class="book-card">
-            <h4 class="book-card-title">A Hora da Estrela</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="A Hora da Estrela" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Clarice Lispector</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <a href="visualizarLivro.php" class="read-more">Leia mais...</a>
-            </div>
-            <button type="button" class="btn-reservar-card" onclick="window.location.href='../retornos/reserva_sucesso.php'">Reservar</button>
-        </div>
+    <?php if (empty($historico_por_tipo)): ?>
+        <p>Você ainda não possui interações registradas no histórico.</p>
+    <?php else: ?>
+        <?php 
+            $titulos_secao = [
+                'Lido' => 'Livros Lidos',
+                'Pesquisado' => 'Livros Pesquisados'
+            ];
+        ?>
 
-        <div class="book-card">
-            <h4 class="book-card-title">O Cortiço</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="O Cortiço" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Aluísio Azevedo</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <a href="visualizarLivro.php" class="read-more">Leia mais...</a>
+        <?php foreach ($historico_por_tipo as $tipo => $livros): ?>
+            <div class="historico-secao">
+                <h3 class="section-subtitle"><?= $titulos_secao[$tipo] ?? htmlspecialchars($tipo) ?></h3>
+                <div class="books-grid">
+                    <?php foreach ($livros as $livro): ?>
+                        <?php $data = date('Y-m-d', strtotime($livro['data_interacao'])); ?>
+                        <div class="book-card" data-data="<?= $data ?>">
+                            <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
+                            <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
+                            <div class="book-card-details">
+                                <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
+                                <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
+                                <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+                                <p><small>Data: <?= date('d/m/Y', strtotime($livro['data_interacao'])) ?></small></p>
+                                <a href=<?= "visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
+                            </div>
+                            <a href=<?= "visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
+                        </div>
+                        <?php endforeach; ?>
+                </div>
             </div>
-            <button type="button" class="btn-reservar-card" onclick="window.location.href='../retornos/reserva_sucesso.php'">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Quarto de Despejo</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="Quarto de Despejo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Carolina Maria de Jesus</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <a href="visualizarLivro.php" class="read-more">Leia mais...</a>
-            </div>
-            <button type="button" class="btn-reservar-card" onclick="window.location.href='../retornos/reserva_sucesso.php'">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Vidas Secas</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="Vidas Secas" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Graciliano Ramos</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <a href="visualizarLivro.php" class="read-more">Leia mais...</a>
-            </div>
-            <button type="button" class="btn-reservar-card" onclick="window.location.href='../retornos/reserva_sucesso.php'">Reservar</button>
-        </div>
-
-        <div class="book-card">
-            <h4 class="book-card-title">Dom Casmurro</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="Dom Casmurro" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Machado de Assis</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <a href="visualizarLivro.php" class="read-more">Leia mais...</a>
-            </div>
-            <button type="button" class="btn-reservar-card" onclick="window.location.href='../retornos/reserva_sucesso.php'">Reservar</button>
-        </div>
-    </div>
-
-    <h3 class="section-subtitle">Pesquisados</h3>
-    <div class="books-grid">
-        <div class="book-card">
-            <h4 class="book-card-title">Quarto de Despejo</h4>
-            <img src="../imgs/Rectangle%2017.png" alt="Quarto de Despejo" class="book-card-cover">
-            <div class="book-card-details">
-                <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-                <p><strong>Autor:</strong> Jorge Amado</p>
-                <p><strong>Gênero:</strong> Romance</p>
-                <a href="visualizarLivro.php" class="read-more">Leia mais...</a>
-            </div>
-            <button type="button" class="btn-reservar-card" onclick="window.location.href='../retornos/reserva_sucesso.php'">Reservar</button>
-        </div>
-    </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
+    </section>
 </main>
 
 <footer>
@@ -155,6 +155,46 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
         <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
     </div>
 </footer>
+<script>
 
+    const btnLimpar = document.getElementById('btn-limpar');
+    btnLimpar.addEventListener('click', function() {
+        document.getElementById('data-inicial').value = '';
+        document.getElementById('data-final').value = '';
+
+        document.querySelectorAll('.historico-secao').forEach(secao => secao.style.display = 'block');
+        document.querySelectorAll('.book-card').forEach(card => card.style.display = '');
+    });
+
+    document.getElementById('btn-buscar').addEventListener('click', function() {
+        const dataInicial = document.getElementById('data-inicial').value;
+        const dataFinal = document.getElementById('data-final').value;
+        if (dataInicial && dataFinal && dataInicial > dataFinal) {
+            alert('A data inicial não pode ser maior que a data final.');
+            btnLimpar.click();
+            return;
+        }
+
+        document.querySelectorAll('.historico-secao').forEach(secao => {
+            let visiveis = 0;
+            const cards = secao.querySelectorAll('.book-card');
+
+            cards.forEach(card => {
+                const dataCard = card.getAttribute('data-data');
+                const dMaiorQueInicial = !dataInicial || dataCard >= dataInicial;
+                const dMenorQueFinal = !dataFinal || dataCard <= dataFinal;
+
+                if (dMaiorQueInicial && dMenorQueFinal) {
+                    card.style.display = '';
+                    visiveis++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            secao.style.display = visiveis > 0 ? 'block' : 'none';
+        });
+    });
+</script>
 </body>
 </html>

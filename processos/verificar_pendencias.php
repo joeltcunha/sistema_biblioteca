@@ -88,12 +88,17 @@ include '../php/includes/conexao.php';
                   INNER JOIN Turmas T ON A.idTurmas = T.idTurmas
                   INNER JOIN Livros L ON EL.idLivro = L.idLivro
                   WHERE EL.status_emprestimo IN ('Ativo', 'Atrasado')
-                    AND A.nome = '$nomeAluno'";
-                  $result = $conn->query($sql);
+                    AND A.nome = ?";
+                  $stmt = $conn->prepare($sql);
+                  $stmt->bind_param("s", $nomeAluno);
+                  $stmt->execute();
+                  $result = $stmt->get_result();
                   $dados = [];
                   while ($linha = $result->fetch_assoc()) {
                     $dados [] = $linha;
                     }
+                  $stmt->close();
+                  $conn->close();
               } catch (Exception $e) {
                   echo "Erro: " . $e->getMessage();
               }

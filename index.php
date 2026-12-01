@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EEMLMB - Início</title><link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
+  <title>EEMLMB - Início</title><link rel="icon" href="imgs/Ellipse%203.png" type="image/x-icon">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,17 +13,90 @@ include("php/includes/conexao.php");
 try {
     $conn = conectar();
     $sql = "SELECT 
-		        L.idLivro, L.titulo, L.descricao, L.capa_url, A.nome_autor, G.nome_genero
+		        L.idLivro, L.titulo, L.descricao, L.capa_url,
+            GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
+            GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
             FROM Livros L
             LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
             LEFT JOIN Autor A ON AL.idAutor = A.idAutor
             LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
-            LEFT JOIN Genero G ON GL.idGenero = G.idGenero";
+            LEFT JOIN Genero G ON GL.idGenero = G.idGenero
+            WHERE L.status = 1
+            GROUP BY L.idLivro, L.titulo, L.descricao, L.capa_url, L.createdAt
+            ORDER BY L.createdAt DESC LIMIT 10";
     $result = $conn->query($sql);
-    $livros = [];
+    $novidades = [];
     while ($linha = $result->fetch_assoc()) {
-        $livros [] = $linha;
+        $novidades [] = $linha;
     }
+
+    $sql = "SELECT 
+		        L.idLivro, L.titulo, L.descricao, L.capa_url,
+            GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
+            GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero,
+            COUNT(DISTINCT EL.idEmprestimoLivro) AS total_emprestimos
+            FROM Livros L
+            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
+            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
+            LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
+            LEFT JOIN Genero G ON GL.idGenero = G.idGenero
+            LEFT JOIN emprestimoLivro EL ON L.idLivro = EL.idLivro
+            WHERE L.status = 1
+            GROUP BY L.idLivro, L.titulo, L.descricao, L.capa_url
+            ORDER BY total_emprestimos DESC, L.titulo ASC
+            LIMIT 10";
+    $result = $conn->query($sql);
+    $top10 = [];
+    while ($linha = $result->fetch_assoc()) {
+        $top10 [] = $linha;
+    }
+    
+    $sql = "SELECT 
+                G_filtro.nome_genero AS categoria_atual,
+                L.idLivro, L.titulo, L.descricao, L.capa_url,
+                GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
+                GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
+            FROM Genero G_filtro
+            INNER JOIN Genero_has_Livros GL_filtro ON G_filtro.idGenero = GL_filtro.idGenero
+            INNER JOIN Livros L ON GL_filtro.idLivro = L.idLivro AND L.status = 1
+            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
+            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
+            LEFT JOIN Genero_has_Livros GL_todos ON L.idLivro = GL_todos.idLivro
+            LEFT JOIN Genero G ON GL_todos.idGenero = G.idGenero
+            GROUP BY G_filtro.nome_genero, L.idLivro, L.titulo, L.descricao, L.capa_url
+            ORDER BY G_filtro.nome_genero ASC, L.titulo ASC LIMIT 10";
+    $result = $conn->query($sql);
+    $livros_por_genero = [];
+    while ($linha = $result->fetch_assoc()) {
+      $categoria = $linha['categoria_atual'];
+      $livros_por_genero[$categoria][] = $linha;
+    }
+
+    if(isset($_GET['pesquisa']) && !empty($_GET['pesquisa']) && is_string($_GET['pesquisa']) && trim($_GET['pesquisa']) !== '') {
+        $termo = trim($_GET['pesquisa']);
+        $sql = "SELECT 
+                    L.idLivro, L.titulo, L.descricao, L.capa_url,
+                    GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
+                    GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
+                FROM Livros L
+                LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
+                LEFT JOIN Autor A ON AL.idAutor = A.idAutor
+                LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
+                LEFT JOIN Genero G ON GL.idGenero = G.idGenero
+                LEFT JOIN Editora E ON L.idEditora = E.idEditora
+                WHERE L.status = 1 AND (L.titulo LIKE ? OR EXISTS (SELECT 1 FROM Autor_has_Livros AL2 JOIN Autor A2 ON AL2.idAutor = A2.idAutor WHERE AL2.idLivro = L.idLivro AND A2.nome_autor LIKE ?) OR E.nome_editora LIKE ? OR G.nome_genero LIKE ?)
+                GROUP BY L.idLivro, L.titulo, L.descricao, L.capa_url";
+        $stmt = $conn->prepare($sql);
+        $termo_like = "%$termo%";
+        $stmt->bind_param("ssss", $termo_like, $termo_like, $termo_like, $termo_like);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $pesquisa = [];
+        while ($linha = $result->fetch_assoc()) {
+            $pesquisa [] = $linha;
+        }
+    }
+
     $conn->close();
 } catch (Exception $e) {
     echo "Erro: " . $e->getMessage();
@@ -41,7 +114,7 @@ try {
     <a href="#novidades">NOVIDADES</a>
     <a href="#top10">TOP 10</a>
     <a href="#eventos">EVENTOS</a>
-    <a href="#categorias">GÊNEROS</a>
+    <a href="#generos">GÊNEROS</a>
   </nav>
   <div class="header-right">
     <div class="user-icon">
@@ -56,28 +129,54 @@ try {
 <main>
   <h2 class="page-title" style="margin-bottom: 15px;">Início</h2>
 
-  <!-- Barra de Pesquisa -->
-  <div class="search-section">
-    <label>Buscar por</label>
-    <input type="text" class="search-input" placeholder="título, autor ou editora">
-    <button class="btn-blue">Pesquisar</button>
-  </div>
+  <form action="index.php" method="GET" class="search-form">
+    <div class="search-section">
+      <label for="search-input">Buscar por</label>
+      <input type="text" class="search-input" id="search-input" name="pesquisa" placeholder="Título, autor, editora ou gênero">
+      <button class="btn-blue" id="btn-pesquisar">Pesquisar</button>
+    </div>
+  </form>
+
+  <?php if (isset($pesquisa)): ?>
+    <section id="resultados-pesquisa">
+      <h3 class="section-subtitle">Resultados da pesquisa</h3>
+      <?php if (empty($pesquisa)): ?>
+        <p>Nenhum resultado encontrado para a pesquisa.</p>
+      <?php else: ?>
+        <div class="books-grid">
+          <?php foreach ($pesquisa as $livro): ?>
+            <div class="book-card">
+              <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
+              <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
+              <div class="book-card-details">
+                  <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
+                  <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
+                  <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+                  <a href=<?= "usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
+              </div>
+              <a href=<?= "usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+    </section>
+  <?php endif; ?>
 
   <!-- SEÇÃO 1: NOVIDADES -->
   <section id="novidades">
     <h3 class="section-subtitle">Novidades</h3>
     <div class="books-grid">
-      <?php foreach ($livros as $livro): ?>
+      <?php foreach ($novidades as $livro): ?>
       <div class="book-card">
-        <div class="book-card-title"><?= $livro['titulo'] ?></div>
-        <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
+        <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
+        <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
         <div class="book-card-details">
-            <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-            <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-            <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-            <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
+            <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
+            <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
+            <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+            <a href=<?= "usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
         </div>
-        <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
+        <a href=<?= "usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
       </div>
       <?php endforeach; ?>
     </div>
@@ -87,24 +186,25 @@ try {
   <section id="top10">
     <h3 class="section-subtitle">Top 10 livros alugados</h3>
     <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
+      <?php if (empty($top10)) $top10 = $novidades; ?>
+        <?php foreach ($top10 as $livro): ?>
             <div class="book-card">
-                <div class="book-card-title"><?= $livro['titulo'] ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
+                <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
+                <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
                 <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                    <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                    <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                    <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
+                    <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
+                    <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
+                    <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+                    <a href=<?= "usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
                 </div>
-                <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
+                <a href=<?= "usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
             </div>
         <?php endforeach; ?>
     </div>
   </section>
 
   <!-- SEÇÃO 3: EVENTOS -->
-  <section id="eventos">
+  <section id="eventos" hidden>
     <h3 class="section-subtitle">Eventos</h3>
     <div class="events-grid">
       <!-- Evento 1 -->
@@ -163,120 +263,36 @@ try {
   <!-- SEÇÃO 4: CATEGORIAS E FILTROS -->
   <section id="generos">
     <select class="cad-input" style="width: 20%; margin-bottom: 10px" id="genero" name="genero">
-      <option>Selecione o Gênero</option>
-      <option>Fantasia</option>
-      <option>Suspense</option>
-      <option>Terror</option>
-      <option>Finanças</option>
-      <option>Autoajuda</option>
+      <option value="todos">Todos os Gêneros</option>
+        <?php foreach (array_keys($livros_por_genero) as $nome_genero): ?>
+          <?php $id_genero = strtolower(str_replace(' ', '-', $nome_genero)); ?>
+            <option value="<?= htmlspecialchars($id_genero) ?>">
+                <?= htmlspecialchars($nome_genero) ?>
+            </option>
+        <?php endforeach; ?>
     </select>
 
-    <!-- Grid inicial sob o selector -->
-    <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
-          <div class="book-card">
-              <div class="book-card-title"><?= $livro['titulo'] ?></div>
-              <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
+    <?php foreach ($livros_por_genero as $genero => $livros): ?>
+       <?php $id_genero = strtolower(str_replace(' ', '-', $genero)); ?>
+       <div class="genero-secao" id="secao-<?= htmlspecialchars($id_genero) ?>">
+        <h3 class="section-subtitle"><?= htmlspecialchars($genero) ?></h3>
+        <div class="books-grid">
+          <?php foreach ($livros as $livro): ?>
+            <div class="book-card">
+              <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
+              <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
               <div class="book-card-details">
-                  <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                  <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                  <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                  <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
+                  <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
+                  <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
+                  <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+                  <a href="usuarios/visualizarLivro.php?idLivro=<?= $livro['idLivro'] ?>" class="read-more">Leia mais...</a>
               </div>
-              <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
-          </div>
-        <?php endforeach; ?>
-    </div>
-
-    <!-- FANTASIA -->
-    <h3 class="section-subtitle">Fantasia</h3>
-    <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
-            <div class="book-card">
-                <div class="book-card-title"><?= $livro['titulo'] ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
-                <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                    <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                    <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                    <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
-                </div>
-                <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
+              <a href="usuarios/visualizarLivro.php?idLivro=<?= $livro['idLivro'] ?>" class="btn-cyan">Quero pegar</a>
             </div>
-        <?php endforeach; ?>
-    </div>
-
-    <!-- SUSPENSE -->
-    <h3 class="section-subtitle">Suspense</h3>
-    <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
-            <div class="book-card">
-                <div class="book-card-title"><?= $livro['titulo'] ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
-                <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                    <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                    <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                    <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
-                </div>
-                <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
-    <!-- TERROR -->
-    <h3 class="section-subtitle">Terror</h3>
-    <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
-            <div class="book-card">
-                <div class="book-card-title"><?= $livro['titulo'] ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
-                <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                    <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                    <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                    <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
-                </div>
-                <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
-    <!-- FINANÇAS -->
-    <h3 class="section-subtitle">Finanças</h3>
-    <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
-            <div class="book-card">
-                <div class="book-card-title"><?= $livro['titulo'] ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
-                <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                    <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                    <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                    <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
-                </div>
-                <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
-    <!-- AUTOAJUDA -->
-    <h3 class="section-subtitle">Autoajuda</h3>
-    <div class="books-grid">
-        <?php foreach ($livros as $livro): ?>
-            <div class="book-card">
-                <div class="book-card-title"><?= $livro['titulo'] ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="Capitães de Areia" class="book-card-cover">
-                <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
-                    <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
-                    <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
-                    <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="read-more">Leia mais...</a>
-                </div>
-                <a href=<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?> class="btn-cyan">Quero pegar</a>
-            </div>
-        <?php endforeach; ?>
-    </div>
+          <?php endforeach; ?>
+        </div>
+        </div>
+    <?php endforeach; ?>
   </section>
 </main>
 
@@ -298,6 +314,19 @@ try {
     <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="imgs/whastapp.png" alt="WhatsApp"></a>
   </div>
 </footer>
+<script>
+  document.getElementById('genero').addEventListener('change', function() {
+      const valorSelecionado = this.value;
+      const secoes = document.querySelectorAll('.genero-secao');
 
+      secoes.forEach(secao => {
+          if (valorSelecionado === 'todos' || secao.id === 'secao-' + valorSelecionado) {
+              secao.style.display = 'block';
+          } else {
+              secao.style.display = 'none';
+          }
+      });
+  });
+</script>
 </body>
 </html>

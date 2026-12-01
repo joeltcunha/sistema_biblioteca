@@ -305,21 +305,20 @@ CREATE TABLE `Genero_has_Livros` (
   FOREIGN KEY (`idCadastroFuncionarios`) REFERENCES `CadastroFuncionarios` (`idCadastroFuncionarios`),
   FOREIGN KEY (`idCadastroBibliotecarias`) REFERENCES `CadastroBibliotecarias` (`idCadastroBibliotecarias`)
   );
-  
  
 
-INSERT INTO Autor(nome_autor) VALUE ("José de Alencar"),("Guimarães Rosa"),("Ailton Krenak"),("Machado de Assis"),("Clarice Lispector");
-
-INSERT INTO Tradutor(nome_tradutor) VALUE ("Jório Dauster"),("Silvia Massimini Felix");
+-- INSERT INTO Autor(nome_autor) VALUE ("José de Alencar"),("Guimarães Rosa"),("Ailton Krenak"),("Machado de Assis"),("Clarice Lispector");
+INSERT INTO Autor (`nome_autor`) VALUES ('Machado de Assis'),('Clarice Lispector'),('George Orwell'),('J.K. Rowling'),('Stephen King'),('Agatha Christie'),('Morgan Housel'),('James Clear'),('Isaac Asimov'),('J.R.R. Tolkien'),('Frank Herbert'),('Raphael Montes'),('Robert Kiyosaki'),('Jorge Amado'),('Yuval Noah Harari'),('Antoine de Saint-Exupéry'),('Gabriel García Márquez'),('Suzanne Collins'),('Fiódor Dostoiévski'),('Gustavo Cerbasi');
+-- INSERT INTO Tradutor(nome_tradutor) VALUE ("Jório Dauster"),("Silvia Massimini Felix");
 
 INSERT INTO UF (uf) VALUES 
 ('AC'), ('AL'), ('AP'), ('AM'), ('BA'), ('CE'), ('DF'), ('ES'), ('GO'), 
 ('MA'), ('MT'), ('MS'), ('MG'), ('PA'), ('PB'), ('PR'), ('PE'), ('PI'), 
 ('RJ'), ('RN'), ('RS'), ('RO'), ('RR'), ('SC'), ('SP'), ('SE'), ('TO');
 
-INSERT INTO Editora (nome_editora) VALUES ('Companhia das Letras'), ('Intrínseca');
+INSERT INTO Editora (nome_editora) VALUES ('Companhia das Letras'), ('Intrínseca'),('Rocco'), ('Record'), ('Aleph'), ('Sextante'), ('HarperCollins'), ('Principis');
 
-INSERT INTO Genero (nome_genero) VALUES ('Romance'), ('Ficção Científica');
+INSERT INTO Genero (nome_genero) VALUES ('Romance'), ('Ficção Científica'), ('Fantasia'), ('Suspense'), ('Terror'), ('Finanças'), ('Autoajuda'), ('Clássicos');
 
 INSERT INTO Categoria (nome_categoria) VALUES ('Kits'), ('Notebooks'), ('Controle remoto'), ('Microfone'), ('Rádio portátil'), ('Cabo HDMI'), ('Adaptadores');
 
@@ -341,6 +340,59 @@ INSERT INTO CadastroFuncionarios (ra, nome, email, telefone, senha_hash, aceitou
 VALUES (67890, 'Carlos Souza', 'carlos@escola.com', '11988887777', '$2a$12$hashExemplo', 1, 1, 1, NOW(), 1),
 (11111, 'Sandra', 'sandra@escola.com', '11988884444', '$2a$12$hashExemplo', 1, 1, 1, NOW(), 2);
 
+INSERT INTO `Livros` (`numero`, `titulo`, `edicao`, `ano`, `numero_paginas`, `quantidade`, `descricao`, `capa_url`, `status`, `createdAt`, `idEditora`, `idUF`) VALUES
+('1001/26', 'Dom Casmurro', 1, 1899, 256, 5, 'Clássico de Machado de Assis sobre ciúme, memória e a eterna dúvida sobre Capitu.', 'https://covers.openlibrary.org/b/isbn/9788535910663-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 20 DAY), 1, 19),
+('1002/26', 'A Hora da Estrela', 1, 1977, 88, 4, 'A história de Macabéa, uma jovem datilógrafa nordestina tentando sobreviver no Rio de Janeiro.', 'https://covers.openlibrary.org/b/isbn/9788532508126-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 19 DAY), 3, 19),
+('1003/26', '1984', 1, 1949, 416, 6, 'Distopia clássica sobre vigilância totalitária, manipulação da verdade e o Grande Irmão.', 'https://covers.openlibrary.org/b/isbn/9788535914849-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 18 DAY), 1, 25),
+('1004/26', 'Harry Potter e a Pedra Filosofal', 1, 1997, 264, 8, 'O início da jornada de Harry Potter na Escola de Magia e Bruxaria de Hogwarts.', 'https://covers.openlibrary.org/b/isbn/9788532530783-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 17 DAY), 3, 19),
+('1005/26', 'O Iluminado', 1, 1977, 464, 3, 'Um escritor aceita ser zelador de inverno em um hotel isolado, onde forças sobrenaturais despertam.', 'https://covers.openlibrary.org/b/isbn/9788581050485-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 16 DAY), 4, 19),
+('1006/26', 'E Não Sobrou Nenhum', 1, 1939, 400, 4, 'Dez estranhos são convidados para uma ilha isolada e começam a ser eliminados um a um.', 'https://covers.openlibrary.org/b/isbn/9788525057013-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 15 DAY), 7, 25),
+('1007/26', 'A Psicologia Financeira', 1, 2020, 304, 5, 'Lições atemporais sobre riqueza, ganância e felicidade mostradas através de histórias reais.', 'https://covers.openlibrary.org/b/isbn/9786555111101-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 14 DAY), 6, 19),
+('1008/26', 'Hábitos Atômicos', 1, 2018, 320, 7, 'Um método fácil e comprovado de criar bons hábitos e se livrar dos maus.', 'https://covers.openlibrary.org/b/isbn/9788550807560-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 13 DAY), 6, 19),
+('1009/26', 'Fundação', 1, 1951, 240, 3, 'O matemático Hari Seldon prevê a queda do Império Galáctico e cria um plano para salvar o conhecimento humano.', 'https://covers.openlibrary.org/b/isbn/9788576570660-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 12 DAY), 5, 25),
+('1010/26', 'O Senhor dos Anéis: A Sociedade do Anel', 1, 1954, 576, 4, 'Frodo Bolseiro inicia sua jornada pela Terra-média para destruir o Um Anel.', 'https://covers.openlibrary.org/b/isbn/9788595084759-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 11 DAY), 7, 25),
+('1011/26', 'Duna', 1, 1965, 680, 4, 'No planeta desértico Arrakis, Paul Atreides enfrenta intrigas políticas pelo controle da especiaria.', 'https://covers.openlibrary.org/b/isbn/9788576573135-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 10 DAY), 5, 25),
+('1012/26', 'Jantar Secreto', 1, 2016, 368, 3, 'Quatro amigos dividem um apartamento no Rio e organizam jantares clandestinos para pagar dívidas.', 'https://covers.openlibrary.org/b/isbn/9788535928358-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 9 DAY), 1, 25),
+('1013/26', 'Pai Rico, Pai Pobre', 1, 1997, 336, 6, 'O que os ricos ensinam a seus filhos sobre dinheiro e investimentos.', 'https://covers.openlibrary.org/b/isbn/9788550801483-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 8 DAY), 6, 19),
+('1014/26', 'Capitães da Areia', 1, 1937, 280, 5, 'A vida de um grupo de meninos abandonados que vivem em um trapiche em Salvador.', 'https://covers.openlibrary.org/b/isbn/9788535914061-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 7 DAY), 1, 5),
+('1015/26', 'Sapiens: Uma Breve História da Humanidade', 1, 2011, 464, 4, 'Uma jornada pela evolução humana, desde a Idade da Pedra até a era do Vale do Silício.', 'https://covers.openlibrary.org/b/isbn/9788525432186-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 6 DAY), 1, 21),
+('1016/26', 'O Pequeno Príncipe', 1, 1943, 96, 8, 'Um piloto perdido no deserto do Saara encontra um jovem príncipe vindo de um asteroide distante.', 'https://covers.openlibrary.org/b/isbn/9788595081512-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 5 DAY), 7, 19),
+('1017/26', 'Cem Anos de Solidão', 1, 1967, 448, 3, 'A saga da família Buendía na cidade fictícia de Macondo ao longo de sete gerações.', 'https://covers.openlibrary.org/b/isbn/9788501012074-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 4 DAY), 4, 19),
+('1018/26', 'Jogos Vorazes', 1, 2008, 400, 5, 'Em Panem, Katniss Everdeen se voluntaria para lutar em um reality show mortal no lugar de sua irmã.', 'https://covers.openlibrary.org/b/isbn/9788579800245-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 3 DAY), 3, 19),
+('1019/26', 'Crime e Castigo', 1, 1866, 560, 2, 'O dilema moral e psicológico de Raskólnikov após cometer um assassinato em São Petersburgo.', 'https://covers.openlibrary.org/b/isbn/9788573266467-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 2 DAY), 8, 25),
+('1020/26', 'Casais Inteligentes Enriquecem Juntos', 1, 2004, 176, 4, 'Estratégias práticas de planejamento financeiro para casais construírem patrimônio.', 'https://covers.openlibrary.org/b/isbn/9788543101538-L.jpg', 1, DATE_SUB(NOW(), INTERVAL 1 DAY), 6, 25);
+
+INSERT INTO `Autor_has_Livros` (`idAutor`, `idLivro`) VALUES
+(1, 1), (2, 2), (3, 3), (4, 4), (5, 5),
+(6, 6), (7, 7), (8, 8), (9, 9), (10, 10),
+(11, 11), (12, 12), (13, 13), (14, 14), (15, 15),
+(16, 16), (17, 17), (18, 18), (19, 19), (20, 20);
+
+INSERT INTO `Genero_has_Livros` (`idGenero`, `idLivro`) VALUES
+(1, 1), (8, 1),   -- Dom Casmurro: Romance, Clássicos
+(1, 2), (8, 2),   -- A Hora da Estrela: Romance, Clássicos
+(2, 3), (8, 3),   -- 1984: Ficção Científica, Clássicos
+(3, 4),           -- Harry Potter: Fantasia
+(5, 5), (4, 5),   -- O Iluminado: Terror, Suspense
+(4, 6),           -- E Não Sobrou Nenhum: Suspense
+(6, 7),           -- A Psicologia Financeira: Finanças
+(7, 8),           -- Hábitos Atômicos: Autoajuda
+(2, 9),           -- Fundação: Ficção Científica
+(3, 10),          -- Senhor dos Anéis: Fantasia
+(2, 11),          -- Duna: Ficção Científica
+(4, 12), (5, 12), -- Jantar Secreto: Suspense, Terror
+(6, 13),          -- Pai Rico, Pai Pobre: Finanças
+(1, 14), (8, 14), -- Capitães da Areia: Romance, Clássicos
+(8, 15),          -- Sapiens: Clássicos
+(3, 16), (8, 16), -- O Pequeno Príncipe: Fantasia, Clássicos
+(1, 17), (8, 17), -- Cem Anos de Solidão: Romance, Clássicos
+(2, 18), (3, 18), -- Jogos Vorazes: Ficção Científica, Fantasia
+(8, 19), (4, 19), -- Crime e Castigo: Clássicos, Suspense
+(6, 20);          -- Casais Inteligentes: Finanças
+
+
+
+/*
 INSERT INTO Livros (numero, titulo, edicao, ano, numero_paginas, quantidade, descricao, capa_url, status, createdAt, idEditora, idUF)
 VALUES ('1000/26', 'Dom Casmurro', 1, 1899, 256, 3, 'Romance clássico', 'https://capas.com/domcasmurro.jpg', 1, NOW(), 1, 1),
 ('1001/26', 'Capitães de Areia', 1, 1899, 256, 3, 'Romance clássico', 'https://capas.com/capitaesdeareia.jpg', 0, NOW(), 2, 3);
@@ -376,7 +428,8 @@ VALUES
 ('Lido', 2, 1, NULL, 3, 'Boa leitura, retrata bem a época.', NOW()),
 ('Favoritado', 3, 2, NULL, NULL, NULL, NOW()),
 ('Lido', 4, 1, NULL, 5, 'Leitura essencial e reflexão urgente!', NOW());
-
+*/
+/*
 -- LIVRO
 SELECT 
     L.idLivro,
@@ -480,7 +533,7 @@ GROUP BY L.idLivro, L.titulo;
 SELECT idEmprestimoLivro, data_devolucao_prevista FROM emprestimoLivro WHERE data_devolucao_real IS NULL;
 SELECT COUNT(idEmprestimoLivro) FROM emprestimoLivro WHERE idLivro = 5 AND data_devolucao_real IS NULL;
 SELECT MIN(data_devolucao_prevista) AS data_disponivel FROM emprestimoLivro WHERE idLivro = 1 AND data_devolucao_real IS NULL;
-
+*/
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;

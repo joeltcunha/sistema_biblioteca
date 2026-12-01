@@ -17,19 +17,20 @@ function funcao_insert($colunas, $valores, $tabela){
                     return $id;
                 }catch(Exception $e){
                     echo $e->getMessage() . "\n";
+                    return false;
                 }
             }
             else{
-                return;
+                return false;
             }
         }
         else{
             echo "A quantidade de colunas e valores deve ser igual.\n";
-            return;
+            return false;
         }
     }
     else{
         echo "Ambos precisam ser arrays.\n";
-        return;
+        return false;
     }
 }
