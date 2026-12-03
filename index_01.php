@@ -15,30 +15,7 @@ try {
 
 <main>
 <!--    CARROSSEL-->
-    <div id="carouselAutoplaying" class="carousel slide mt-1 carousel-dark" data-bs-ride="carousel">
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="imgs/library_05.jpg" class="d-block img-fluid rounded mx-auto w-100 h-50" alt="..." >
-            </div>
-            <div class="carousel-item">
-                <img src="imgs/library_06.jpg" class="d-block img-fluid rounded mx-auto w-100" alt="..." >
-            </div>
-            <div class="carousel-item">
-                <img src="imgs/library_07.jpg" class="d-block img-fluid rounded mx-auto w-100" alt="..." >
-            </div>
-            <div class="carousel-item">
-                <img src="imgs/library_04.jpg" class="d-block img-fluid rounded mx-auto w-100" alt="...">
-            </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselAutoplaying" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselAutoplaying" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
-    </div>
+<?php include "php/includes/carousel.php"?>
 
   <!-- SEÇÃO 1: NOVIDADES -->
     <section id="novidades" class="novidades">
@@ -53,7 +30,6 @@ try {
             inner join autor A on AL.idAutor = A.idAutor
             inner join editora ED on ED.idEditora = L.idEditora
             where L.status = '2' limit 10;";
-
 
     $result = $conn->query($sql);
     $livros = [];
@@ -89,14 +65,14 @@ try {
         }
     }
 
-
-    ?>
+?>
             </div>
         </div>
-<section id="top10">
-    <h3 class="section-subtitle">Top 10 livros mais alugados</h3>
-    <div class="container-fluid">
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3">
+    </section>
+    <section id="top10">
+        <h3 class="section-subtitle">Top 10 livros mais alugados</h3>
+        <div class="container-fluid">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3">
 <?php
     $sql_top_10 = "select
                 count(EL.idLivro) as Total,
@@ -122,7 +98,6 @@ try {
     $i = 0;
     foreach ($top10 as $linha_top10) {
         $i ++;
-
         ?>
 
         <div class="col">
@@ -142,9 +117,7 @@ try {
                 <div class="card-footer footer-card">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item footer-card">
-                            <a href=<?php "usuarios/visualizarLivro.php?=idLivro" . $linha_top10['idLivro'] ?>class="btn
-                               w-100 m-0 p-1" role="button" data-bs-toggle="button" aria-pressed="true"><p>Leia
-                                mais...</p></a>
+                            <a href="usuarios/visualizarLivro.php" class="btn w-100 m-0 p-1" role="button" data-bs-toggle="button" aria-pressed="true"><p>Leia mais...</p></a>
                         </li>
                         <li class="list-group-item footer-card">
                             <a href="<?= "usuarios/visualizarLivro.php?idLivro=" . $linha_top10['idLivro'] ?>"
@@ -170,10 +143,10 @@ try {
   <!-- SEÇÃO 3: EVENTOS -->
   <section id="">
       <div class="container-fluid my-5">
-          <div class="card" style="max-width: 530px; height: 200px">
+          <div class="card">
               <div class="row g-1">
                   <div class="col-md-4 m-0">
-                      <img src="imgs/agripa.png" class="img-fluid rounded-start align-content-top" alt="...">
+                      <img src="imgs/agripa.png" class="img-fluid rounded-start align-content-top w-100" alt="...">
                   </div>
                   <div class="col-md-8">
                       <div class="">
