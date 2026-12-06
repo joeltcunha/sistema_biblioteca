@@ -163,9 +163,9 @@ try {
                   <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
                   <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
                   <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
-                  <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
+                  <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] . "&origem=pesquisa"?> class="read-more">Leia mais...</a>
               </div>
-              <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
+              <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] . "&origem=pesquisa"?> class="btn-cyan">Quero pegar</a>
             </div>
           <?php endforeach; ?>
         </div>
