@@ -125,13 +125,6 @@ include '../php/includes/conexao.php';
               <span colspan="2">Nenhum resultado encontrado.</span>
             </div>
           <?php endif; ?>
-          <!-- Exemplo de linha preenchida (pode ser gerada dinamicamente com JS no futuro) -->
-          <!--
-          <div class="table-row">
-            <span>1001</span>
-            <span>Capitães da Areia</span>
-          </div>
-          -->
         </div>
       </div>
 

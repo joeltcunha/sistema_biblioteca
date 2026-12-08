@@ -7,7 +7,7 @@
   <link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body class="body-processo">
+<body class="body-processo pagina-eletronicos">
 <?php
 session_start();
 if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibliotecaria']) || !$_SESSION['bibliotecaria']) {
@@ -42,6 +42,31 @@ date_default_timezone_set('America/Sao_Paulo');
     while ($linha = $result->fetch_assoc()) {
       $alunos[] = $linha;
     }
+
+    $sql = "SELECT EM.idEmprestimoMaterial, EM.turma, EM.horario_emprestimo, EM.createdAt, EM.idUsuario, EM.idCadastroFuncionarios, C.nome AS nomeAluno, F.nome AS nomeProfessor, MHS.idMaterial, M.nome AS nomeMaterial
+            FROM emprestimoMaterial EM
+            LEFT JOIN CadastroAlunos C ON EM.idUsuario = C.idUsuario
+            LEFT JOIN CadastroFuncionarios F ON EM.idCadastroFuncionarios = F.idCadastroFuncionarios
+            LEFT JOIN Material_has_EmprestimoMaterial MHS ON EM.idEmprestimoMaterial = MHS.idEmprestimoMaterial
+            LEFT JOIN Material M ON MHS.idMaterial = M.idMaterial
+            WHERE EM.horario_devolucao IS NULL
+            ORDER BY EM.createdAt ASC";
+    $result = $conn->query($sql);
+    $emprestimos = [];
+    while ($linha = $result->fetch_assoc()) {
+      $emprestimos[] = $linha;
+    }
+
+    if(!empty($emprestimos)){
+      foreach ($emprestimos as &$emprestimo) {
+        $emprestimo['createdAt'] = new DateTime($emprestimo['createdAt']);
+        $emprestimo['createdAt'] = $emprestimo['createdAt']->format('d/m');
+        $emprestimo['horario_emprestimo'] = new DateTime($emprestimo['horario_emprestimo']);
+        $emprestimo['horario_emprestimo'] = $emprestimo['horario_emprestimo']->format('H:i');
+      }
+    }
+
+
     $conn->close();
   } catch (Exception $e) {
     echo "Erro: " . $e->getMessage();
@@ -133,16 +158,45 @@ date_default_timezone_set('America/Sao_Paulo');
 
       <div class="form-inline-row">
         <label class="cad-label">Horário de Entrega</label>
-        <input type="time" id="horario_emprestimo" name="horario_emprestimo" class="cad-input" style="width: 100px;" readonly value="<?= htmlspecialchars(date('H:i')) ?>">
-        
-        <label class="cad-label" style="margin-left: 10px;">Horário de Devolução</label>
-        <input type="time" id="horario_devolucao" name="horario_devolucao" class="cad-input" style="width: 100px;" required>
+        <input type="time" id="horario_emprestimo" name="horario_emprestimo" class="cad-input" style="width: 25%;" readonly value="<?= htmlspecialchars(date('H:i')) ?>">
       </div>
       <div class="action-buttons">
         <button type="button" class="btn-cancel">Cancelar</button>
         <button type="submit" class="btn-submit">Salvar</button>
       </div>
     </form>
+
+    <div class="table-box tabela-eletronicos">
+        <div class="table-header">
+          <span>Data</span>
+          <span>Professor(a)</span>
+          <span>Aluno</span>
+          <span>Turma</span>
+          <span>Horário de Entrega</span>
+          <span>Material</span>
+          <span>Devolução</span>
+        </div>
+        <div class="table-body">
+          <?php if (!empty($emprestimos)): ?>
+            <?php foreach ($emprestimos as $emprestimo): ?>
+              <div class="table-row">
+                <span><?= $emprestimo['createdAt'] ?></span>
+                <span><?= $emprestimo['nomeProfessor'] ?></span>
+                <span><?= $emprestimo['nomeAluno'] ?? '-'?></span>
+                <span><?= $emprestimo['turma'] ?? '-' ?></span>
+                <span><?= $emprestimo['horario_emprestimo'] ?></span>
+                <span><?= $emprestimo['nomeMaterial'] ?></span>
+                <span>
+                  <form action="../php/processos/devolver_material.php" method="POST" class="devolucao-form">
+                    <input type="hidden" name="idEmprestimoMaterial" value="<?= $emprestimo['idEmprestimoMaterial'] ?>">
+                    <button type="submit" class="btn-blue">Confirmar</button>
+                  </form>
+                </span>
+              </div>
+            <?php endforeach; ?>
+          <?php endif; ?>
+        </div>
+      </div>
   </main>
 </div>
 

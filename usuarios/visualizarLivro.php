@@ -32,7 +32,22 @@ try {
         throw new Exception("Livro não encontrado.");
     }
 
-    $sql = "SELECT nome_autor FROM Autor WHERE idAutor IN (SELECT idAutor FROM Autor_has_Livros WHERE idLivro = ?)";
+    if (isset($_GET['origem']) && $_GET['origem'] === 'pesquisa') {
+            $dados_historico['tipo_interacao'] = 'Pesquisado';
+            $dados_historico['idLivro'] = $idLivro;
+            if(isset($_SESSION['idUsuario'])) {
+                $dados_historico['idUsuario'] = $_SESSION['idUsuario'];
+            } elseif(isset($_SESSION['idFuncionario'])) {
+                $dados_historico['idCadastroFuncionarios'] = $_SESSION['idFuncionario'];
+            }
+            if($dados_historico['idUsuario'] !== null || $dados_historico['idCadastroFuncionarios'] !== null) {
+                $dados_historico['createdAt'] = date('Y-m-d H:i:s');
+                $colunas = array_keys($dados_historico);
+                $valores = array_values($dados_historico);
+                include("../php/includes/inserir.php");
+                funcao_insert($colunas, $valores, 'Historico_Usuario_Livros');
+            }
+        }$sql = "SELECT nome_autor FROM Autor WHERE idAutor IN (SELECT idAutor FROM Autor_has_Livros WHERE idLivro = ?)";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $idLivro);
     $stmt->execute();
@@ -81,7 +96,7 @@ try {
     $livro['quantidade_disponivel'] = $quantidade_disponivel;
 
     if($livro['quantidade_disponivel'] <= 0) {
-        $sql = "SELECT MIN(data_devolucao_prevista) AS data_disponivel FROM emprestimoLivro WHERE idLivro = ? AND data_devolucao_real IS NULL";
+        $sql = "SELECT MIN(data_entrega) AS data_disponivel FROM emprestimoLivro WHERE idLivro = ? AND data_devolucao_real IS NULL";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("i", $idLivro);
         $stmt->execute();

@@ -89,6 +89,8 @@ try {
 <section id="minha-estante">
     <h2 class="page-title">Minha Estante</h2>
 
+    <?php include("../php/includes/pesquisar.php"); ?>
+
     <?php if (empty($historico_por_tipo)): ?>
         <p>Você ainda não possui interações registradas.</p>
     <?php else: ?>
