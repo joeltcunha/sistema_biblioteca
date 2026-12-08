@@ -182,7 +182,7 @@ CREATE TABLE `emprestimoMaterial` (
   `idEmprestimoMaterial` INT NOT NULL AUTO_INCREMENT,
   `turma` VARCHAR(45) NULL,
   `horario_emprestimo` TIME NOT NULL,
-  `horario_devolucao` TIME NOT NULL,
+  `horario_devolucao` TIME NULL,
   `createdAt` TIMESTAMP NULL,
   `updatedAt` TIMESTAMP NULL,
   `idUsuario` INT NULL,

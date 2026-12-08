@@ -6,7 +6,6 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
 }
 
 include '../includes/conexao.php';
-include '../includes/inserir.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $dados = $_POST;
