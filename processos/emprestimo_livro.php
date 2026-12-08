@@ -112,7 +112,7 @@ try {
 
       <div class="form-inline-row">
         <label class="cad-label" style="margin-left: 5px;">Data máxima para Devolução</label>
-        <input type="date" id="data_devolucao_prevista" class="cad-input" <?= 'value="' . htmlspecialchars(date('Y-m-d', strtotime('+7 days'))) . '"'; ?> readonly>
+        <input type="date" id="data_entrega" class="cad-input" <?= 'value="' . htmlspecialchars(date('Y-m-d', strtotime('+7 days'))) . '"'; ?> readonly>
       </div>
 
       <div class="action-buttons">

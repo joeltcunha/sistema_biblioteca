@@ -107,7 +107,7 @@
         $livro['quantidade_disponivel'] = $quantidade_disponivel;
 
         if($livro['quantidade_disponivel'] <= 0) {
-            $sql = "SELECT MIN(data_devolucao_prevista) AS data_disponivel FROM emprestimoLivro WHERE idLivro = ? AND data_devolucao_real IS NULL";
+            $sql = "SELECT MIN(data_entrega) AS data_disponivel FROM emprestimoLivro WHERE idLivro = ? AND data_devolucao_real IS NULL";
             $stmt = $conn->prepare($sql);
             $stmt->bind_param("i", $idLivro);
             $stmt->execute();

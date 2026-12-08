@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $tabelasPermitidas = [
         'emprestimoLivro' => [
             'data_emprestimo',
-            'data_devolucao_prevista',
+            'data_entrega',
             'status_emprestimo',
             'createdAt',
             'idCadastroBibliotecarias',
@@ -123,7 +123,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $dados['createdAt'] = date('Y-m-d H:i:s');
     $dados['data_emprestimo'] = date('Y-m-d');
-    $dados['data_devolucao_prevista'] = date('Y-m-d', strtotime('+7 days'));
+    $dados['data_entrega'] = date('Y-m-d', strtotime('+7 days'));
     $dados['status_emprestimo'] = 'Ativo';
 
     // Remove entradas com valor vazio para evitar erro de Chave Estrangeira com string ""

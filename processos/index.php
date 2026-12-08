@@ -78,30 +78,6 @@ try {
       $livros_por_genero[$categoria][] = $linha;
     }
 
-    if(isset($_GET['pesquisa']) && !empty($_GET['pesquisa']) && is_string($_GET['pesquisa']) && trim($_GET['pesquisa']) !== '') {
-        $termo = trim($_GET['pesquisa']);
-        $sql = "SELECT 
-                    L.idLivro, L.titulo, L.descricao, L.capa_url,
-                    GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
-                    GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
-                FROM Livros L
-                LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
-                LEFT JOIN Autor A ON AL.idAutor = A.idAutor
-                LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
-                LEFT JOIN Genero G ON GL.idGenero = G.idGenero
-                LEFT JOIN Editora E ON L.idEditora = E.idEditora
-                WHERE L.status = 1 AND (L.titulo LIKE ? OR EXISTS (SELECT 1 FROM Autor_has_Livros AL2 JOIN Autor A2 ON AL2.idAutor = A2.idAutor WHERE AL2.idLivro = L.idLivro AND A2.nome_autor LIKE ?) OR E.nome_editora LIKE ? OR G.nome_genero LIKE ?)
-                GROUP BY L.idLivro, L.titulo, L.descricao, L.capa_url";
-        $stmt = $conn->prepare($sql);
-        $termo_like = "%$termo%";
-        $stmt->bind_param("ssss", $termo_like, $termo_like, $termo_like, $termo_like);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $pesquisa = [];
-        while ($linha = $result->fetch_assoc()) {
-            $pesquisa [] = $linha;
-        }
-    }
 
     $conn->close();
 } catch (Exception $e) {
@@ -140,38 +116,7 @@ try {
 <main>
   <h2 class="page-title" style="margin-bottom: 15px;">Início</h2>
 
-  <form action="index.php" method="GET" class="search-form">
-    <div class="search-section">
-      <label for="search-input">Buscar por</label>
-      <input type="text" class="search-input" id="search-input" name="pesquisa" placeholder="Título, autor, editora ou gênero">
-      <button class="btn-blue" id="btn-pesquisar">Pesquisar</button>
-    </div>
-  </form>
-
-  <?php if (isset($pesquisa)): ?>
-    <section id="resultados-pesquisa">
-      <h3 class="section-subtitle">Resultados da pesquisa</h3>
-      <?php if (empty($pesquisa)): ?>
-        <p>Nenhum resultado encontrado para a pesquisa.</p>
-      <?php else: ?>
-        <div class="books-grid">
-          <?php foreach ($pesquisa as $livro): ?>
-            <div class="book-card">
-              <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
-              <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
-              <div class="book-card-details">
-                  <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
-                  <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
-                  <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
-                  <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] . "&origem=pesquisa"?> class="read-more">Leia mais...</a>
-              </div>
-              <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] . "&origem=pesquisa"?> class="btn-cyan">Quero pegar</a>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
-    </section>
-  <?php endif; ?>
+  <?php include '../php/includes/pesquisar.php'; ?>
 
   <!-- SEÇÃO 1: NOVIDADES -->
   <section id="novidades">

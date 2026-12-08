@@ -89,6 +89,8 @@ try {
     <section id="historico">
     <h2 class="page-title">Histórico</h2>
 
+    <?php include '../php/includes/pesquisar.php'; ?>
+
     <div class="filter-bar">
         <label for="data-inicial">Data inicial</label>
         <input type="date" id="data-inicial" class="filter-input" placeholder="dd/mm/aaaa">

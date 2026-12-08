@@ -158,7 +158,7 @@ CREATE TABLE `CadastroFuncionarios` (
 CREATE TABLE `emprestimoLivro` (
   `idEmprestimoLivro` INT NOT NULL AUTO_INCREMENT,
   `data_emprestimo` DATE NOT NULL,
-  `data_devolucao_prevista` DATE NOT NULL,
+  `data_entrega` DATE NOT NULL,
   `data_devolucao_real` DATE NULL,
   `status_emprestimo` ENUM('Ativo', 'Devolvido', 'Atrasado') NOT NULL,
   `createdAt` TIMESTAMP NULL,
@@ -408,13 +408,13 @@ INSERT INTO Genero_has_Livros (idGenero, idLivro) VALUES (1, 1),(1,2);
 
 INSERT INTO Tradutor_has_Livros (idTradutor, idLivro) VALUES (1,2);
 
-INSERT INTO emprestimoLivro ( data_emprestimo, data_devolucao_prevista, status_emprestimo, createdAt, idCadastroBibliotecarias, idUsuario, idLivro)
+INSERT INTO emprestimoLivro ( data_emprestimo, data_entrega, status_emprestimo, createdAt, idCadastroBibliotecarias, idUsuario, idLivro)
 VALUES (CURDATE(), DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Ativo', NOW(), 1, 1, 1),
 (CURDATE(), DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Atrasado', NOW(), 1, 2, 2);
-INSERT INTO emprestimoLivro ( data_emprestimo, data_devolucao_prevista, status_emprestimo, createdAt, idCadastroBibliotecarias, idCadastroFuncionarios, idLivro)
+INSERT INTO emprestimoLivro ( data_emprestimo, data_entrega, status_emprestimo, createdAt, idCadastroBibliotecarias, idCadastroFuncionarios, idLivro)
 VALUES (CURDATE(), DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Atrasado', NOW(), 1, 1, 1);
 
-INSERT INTO emprestimoLivro (data_emprestimo, data_devolucao_prevista, status_emprestimo, createdAt, idCadastroBibliotecarias, idUsuario, idLivro)
+INSERT INTO emprestimoLivro (data_emprestimo, data_entrega, status_emprestimo, createdAt, idCadastroBibliotecarias, idUsuario, idLivro)
 VALUES 
 (CURDATE(), DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Ativo', NOW(), 1, 1, 1),
 (CURDATE(), DATE_ADD(CURDATE(), INTERVAL 7 DAY), 'Ativo', NOW(), 1, 1, 2),
@@ -478,7 +478,7 @@ SELECT
     COALESCE(T.turma, TP.tipo_usuario) AS tipo_ou_turma,
     L.titulo AS livro,
     EL.data_emprestimo,
-    EL.data_devolucao_prevista,
+    EL.data_entrega,
     EL.status_emprestimo,
     B.nome_bibliotecaria
 FROM emprestimoLivro EL
@@ -497,7 +497,7 @@ SELECT
     T.turma,
     L.titulo AS livro,
     EL.data_emprestimo,
-    EL.data_devolucao_prevista,
+    EL.data_entrega,
     EL.status_emprestimo
 FROM emprestimoLivro EL
 LEFT JOIN CadastroAlunos AL ON EL.idUsuario = AL.idUsuario
@@ -530,9 +530,9 @@ JOIN Livros L ON H.idLivro = L.idLivro
 WHERE H.nota_avaliacao IS NOT NULL
 GROUP BY L.idLivro, L.titulo;
 
-SELECT idEmprestimoLivro, data_devolucao_prevista FROM emprestimoLivro WHERE data_devolucao_real IS NULL;
+SELECT idEmprestimoLivro, data_entrega FROM emprestimoLivro WHERE data_devolucao_real IS NULL;
 SELECT COUNT(idEmprestimoLivro) FROM emprestimoLivro WHERE idLivro = 5 AND data_devolucao_real IS NULL;
-SELECT MIN(data_devolucao_prevista) AS data_disponivel FROM emprestimoLivro WHERE idLivro = 1 AND data_devolucao_real IS NULL;
+SELECT MIN(data_entrega) AS data_disponivel FROM emprestimoLivro WHERE idLivro = 1 AND data_devolucao_real IS NULL;
 */
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
