@@ -90,41 +90,6 @@ try {
 
 
 <main>
-  <h2 class="page-title" style="margin-bottom: 15px;">Início</h2>
-
-  <form action="index.php" method="GET" class="search-form">
-    <div class="search-section">
-      <label for="search-input">Buscar por</label>
-      <input type="text" class="search-input" id="search-input" name="pesquisa" placeholder="Título, autor, editora ou gênero">
-      <button class="btn-blue" id="btn-pesquisar">Pesquisar</button>
-    </div>
-  </form>
-
-  <?php if (isset($pesquisa)): ?>
-    <section id="resultados-pesquisa">
-      <h3 class="section-subtitle">Resultados da pesquisa</h3>
-      <?php if (empty($pesquisa)): ?>
-        <p>Nenhum resultado encontrado para a pesquisa.</p>
-      <?php else: ?>
-        <div class="books-grid">
-          <?php foreach ($pesquisa as $livro): ?>
-            <div class="book-card">
-              <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
-              <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
-              <div class="book-card-details">
-                  <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
-                  <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
-                  <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
-                  <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
-              </div>
-              <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      <?php endif; ?>
-    </section>
-  <?php endif; ?>
-
   <!-- SEÇÃO 1: NOVIDADES -->
   <section id="novidades">
     <h3 class="section-subtitle">Novidades</h3>

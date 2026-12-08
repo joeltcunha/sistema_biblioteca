@@ -15,7 +15,7 @@ $conn = conectar();
                         L.idLivro, L.titulo, L.descricao, L.capa_url,
                         GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
                         GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
-                    FROM Livros L
+                    FROM livros L
                     LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
                     LEFT JOIN Autor A ON AL.idAutor = A.idAutor
                     LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
@@ -40,13 +40,14 @@ $conn = conectar();
 ?>
 <!doctype html>
 <?php include "../php/includes/head_main.php";?>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="../../css/style_new.css">
+
     <title>EEMLMB - Resultado Pesquisa</title>
 </head>
 <body>
 
 <?php include "../php/includes/header.php";?>
-
-<h3 class="mt-3">Resultados da pesquisa</h3>
 
 <?php if (isset($pesquisa)): ?>
     <section id="resultados-pesquisa">
@@ -57,12 +58,13 @@ $conn = conectar();
             <div class="books-grid">
                 <?php foreach ($pesquisa as $livro): ?>
                     <div class="book-card">
-                        <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
-                        <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
+                        <div class="book-card-title"><?= $livro['titulo'] ?></div>
+                        <img src="<?php echo "../" . $livro['capa_url'] ?>" alt="<?= $livro['titulo'] ?>" class="book-card-cover">
                         <div class="book-card-details">
-                            <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
-                            <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
-                            <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
+                            <p><strong>Autor:</strong> <?= $livro['nome_autor'] ?></p>
+                            <p><strong>Gênero:</strong> <?= $livro['nome_genero'] ?></p>
+                            <p class="desc">Descrição: <?= $livro['descricao'] ?></p>
+                            <p><strong>Id Livro:</strong> <?= $livro['idLivro'] ?></p>
                             <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
                         </div>
                         <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
