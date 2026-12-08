@@ -1,17 +1,9 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EEMLMB - Início</title>
-  <link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
+
 <?php
 session_start();
 if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     header("Location: login.php");
+
     exit();
 }
 
@@ -56,7 +48,7 @@ try {
     while ($linha = $result->fetch_assoc()) {
         $top10 [] = $linha;
     }
-    
+
     $sql = "SELECT 
                 G_filtro.nome_genero AS categoria_atual,
                 L.idLivro, L.titulo, L.descricao, L.capa_url,
@@ -74,8 +66,8 @@ try {
     $result = $conn->query($sql);
     $livros_por_genero = [];
     while ($linha = $result->fetch_assoc()) {
-      $categoria = $linha['categoria_atual'];
-      $livros_por_genero[$categoria][] = $linha;
+        $categoria = $linha['categoria_atual'];
+        $livros_por_genero[$categoria][] = $linha;
     }
 
     if(isset($_GET['pesquisa']) && !empty($_GET['pesquisa']) && is_string($_GET['pesquisa']) && trim($_GET['pesquisa']) !== '') {
@@ -109,38 +101,22 @@ try {
 }
 
 ?>
+<!DOCTYPE html>
 
-<header>
-  <div class="header-left">
-    <img src="../imgs/Ellipse 3.png" alt="Logo EEMLMB" class="logo">
-    <h1>EEMLMB</h1>
-  </div>
-  <nav>
-    <a href="index.php">INÍCIO</a>
-    <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-    <a href="#novidades">NOVIDADES</a>
-    <a href="#top10">TOP 10</a>
-    <a href="#eventos">EVENTOS</a>
-    <a href="#generos">GÊNEROS</a>
-  </nav>
-  <div class="header-right">
-    <div class="user-icon">
-      <a href="../php/processos/logout.php" title="Sair" aria-label="Sair" onclick="return confirm('Deseja realmente sair?')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-          <polyline points="16 17 21 12 16 7"></polyline>
-          <line x1="21" y1="12" x2="9" y2="12"></line>
-        </svg>
-      </a>
-    </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram (1).png" alt="Instagram" class="header-insta"></a>
-  </div>
-</header>
+<?php include "../php/includes/head_main.php" ?>
+<title>E.E. MAria Luiza Miranda Bastos - Sistema de Biblioteca</title>
+</head>
+<body>
+
+    <hr>
+<?php include "../php/includes/header.php";?>
+    <hr>
+
 
 <main>
   <h2 class="page-title" style="margin-bottom: 15px;">Início</h2>
 
-  <form action="index.php" method="GET" class="search-form">
+  <form action="resultado_pesquisa.php" method="GET" class="search-form">
     <div class="search-section">
       <label for="search-input">Buscar por</label>
       <input type="text" class="search-input" id="search-input" name="pesquisa" placeholder="Título, autor, editora ou gênero">
@@ -339,5 +315,6 @@ try {
       });
   });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>

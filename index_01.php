@@ -44,17 +44,15 @@ try {
                     <div class="card-body">
                         <h5 class="card-title"><?php echo $linha['titulo'] ?></h5>
                         <p class="card-text novidades_p">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam finibus ullamcorper tortor, sed dictum diam feugiat at. Morbi dapibus vel quam et maximus. Vivamus ut justo eget turpis tempor tristique. </p>
-                        <p class="novidades_p"><strong>Autor: </strong><?php echo $linha['nomeAutor'] ?></p>
+                        <p class="novidades_p"><strong>Autor: </strong><?php echo $linha['nome_autor'] ?></p>
                         <p class="novidades_p"><strong>Gênero: </strong>Romance</p>
                         <p class="novidades_p"><strong>Id Livro: </strong><?php echo $linha['idLivro'] ?></p>
                     </div>
                     <div class="card-footer footer-card">
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item footer-card">
-                                <a href="usuarios/visualizarLivro.php" class="btn w-100 m-0 p-1" role="button" data-bs-toggle="button" aria-pressed="true"><p>Leia mais...</p></a>
-                            </li>
-                            <li class="list-group-item footer-card">
-                                <a href="<?="usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro']?>" class="btn w-100 m-auto p-1"><p>Quero reservar</p></a>
+                                <a href="<?= "usuarios/visualizarLivro.php?idLivro=" . $linha['idLivro'] ?>"
+                                   class="btn w-100 m-auto p-1"><p>Leia mais...</p></a>
                             </li>
                         </ul>
                     </div>
@@ -117,11 +115,8 @@ try {
                 <div class="card-footer footer-card">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item footer-card">
-                            <a href="usuarios/visualizarLivro.php" class="btn w-100 m-0 p-1" role="button" data-bs-toggle="button" aria-pressed="true"><p>Leia mais...</p></a>
-                        </li>
-                        <li class="list-group-item footer-card">
                             <a href="<?= "usuarios/visualizarLivro.php?idLivro=" . $linha_top10['idLivro'] ?>"
-                               class="btn w-100 m-auto p-1"><p>Quero reservar</p></a>
+                               class="btn w-100 m-auto p-1"><p>Leia mais...</p></a>
                         </li>
                     </ul>
                 </div>
@@ -142,17 +137,39 @@ try {
 
   <!-- SEÇÃO 3: EVENTOS -->
   <section id="">
-      <div class="container-fluid my-5">
-          <div class="card">
-              <div class="row g-1">
-                  <div class="col-md-4 m-0">
-                      <img src="imgs/agripa.png" class="img-fluid rounded-start align-content-top w-100" alt="...">
+      <h3 class="section-subtitle">Eventos</h3>
+      <div class="container-fluid">
+          <div class="card-group justify-content-around">
+              <div class="card m-3" style="max-width: 540px;">
+                  <div class="row g-0">
+                      <div class="col-md-4">
+                          <img src="imgs/agripa.png" class="img-fluid rounded-start" alt="...">
+                      </div>
+                      <div class="col-md-8">
+                          <div class="card-body">
+                              <h5 class="card-title">Box Agripa Vasconcelos</h5>
+                              <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                              <p class="card-text"><small class="text-body-secondary">Data: de 03 a 10 de maio</small></p>
+                              <p class="card-text"><small class="text-body-secondary">Local: Centerminas Expo</small></p>
+                              <p class="card-text"><small class="text-body-secondary">Horário: 9h as 22h</small></p>
+                          </div>
+                      </div>
                   </div>
-                  <div class="col-md-8">
-                      <div class="">
-                          <h5 class="card-title">Card title</h5>
-                          <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                          <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+              </div>
+
+              <div class="card m-3" style="max-width: 540px"">
+                  <div class="row g-0">
+                      <div class="col-md-4">
+                          <img src="imgs/bienal_mineira_do_livro.jpg" class="img-fluid rounded-start" alt="...">
+                      </div>
+                      <div class="col-md-8">
+                          <div class="card-body">
+                              <h5 class="card-title">Bienal Mineira do Livro</h5>
+                              <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                              <p class="card-text"><small class="text-body-secondary">Data: de 03 a 10 de maio</small></p>
+                              <p class="card-text"><small class="text-body-secondary">Local: Centerminas Expo</small></p>
+                              <p class="card-text"><small class="text-body-secondary">Horário: 9h as 22h</small></p>
+                          </div>
                       </div>
                   </div>
               </div>
@@ -161,63 +178,8 @@ try {
 
 
 
-
       <br>
       <hr>
-    <h3 class="section-subtitle">Eventos</h3>
-    <div class="events-grid">
-      <!-- Evento 1 -->
-      <div class="event-card">
-        <div class="event-title">Exposição "Agripa Vasconcelos - 130 anos: entre sagas e memórias"</div>
-        <div class="event-body">
-          <img src="imgs/exposicao_agripa_vasconcelos.jpg" alt="Exposição Agripa Vasconcelos" class="event-img">
-          <div class="event-info">
-            <p>A mostra apresenta aspectos da vida e da obra de Agripa Vasconcelos, reunindo memórias, narrativas e parte de sua produção literária que marcou gerações.</p>
-            <p><strong>Data Inicial:</strong> 09/04/26</p>
-            <p><strong>Data Final:</strong> 30/06/26</p>
-            <p><strong>Horário:</strong> 08:00 - 17:00</p>
-            <p><strong>Valor:</strong> Gratuito</p>
-            <p><strong>Local:</strong> Praça da Liberdade, 21 - Savassi (2º andar)</p>
-          </div>
-        </div>
-        <button type="button" class="btn-event-blue">Ingresso</button>
-      </div>
-
-      <!-- Evento 2 -->
-      <div class="event-card">
-        <div class="event-title">17ª Noite Mineira de Museus e Bibliotecas</div>
-        <div class="event-body">
-          <img src="imgs/noite_mineira_de_museus.jpg" alt="Noite Mineira de Museus" class="event-img">
-          <div class="event-info">
-            <p>O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.</p>
-            <p><strong>Data Inicial:</strong> 18/06/26</p>
-            <p><strong>Data Final:</strong> 18/06/26</p>
-            <p><strong>Horário:</strong> 19:00</p>
-            <p><strong>Valor:</strong> Gratuito</p>
-            <p><strong>Local:</strong> Praça da Liberdade, 21, Setor de Obras Raras e Coleções Especiais.</p>
-          </div>
-        </div>
-        <button type="button" class="btn-event-blue">Ingresso</button>
-      </div>
-
-      <!-- Evento 3 -->
-      <div class="event-card">
-        <div class="event-title">Feira Mineira do Livro</div>
-        <div class="event-body">
-          <img src="imgs/feira_mineira_do_livro.jpg" alt="Feira Mineira do Livro" class="event-img">
-          <div class="event-info">
-            <p>O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.</p>
-            <p><strong>Data Inicial:</strong> 17/09/25</p>
-            <p><strong>Data Final:</strong> 19/09/25</p>
-            <p><strong>Horário:</strong> 09:00 - 22:00</p>
-            <p><strong>Valor:</strong> Gratuito</p>
-            <p><strong>Local:</strong> Praça da Liberdade, 21, Belo Horizonte - MG</p>
-          </div>
-        </div>
-        <button type="button" class="btn-event-blue">Ingresso</button>
-      </div>
-    </div>
-  </section>
 
   <!-- SEÇÃO 4: CATEGORIAS E FILTROS -->
   <section id="categorias">
