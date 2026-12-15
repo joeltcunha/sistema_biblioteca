@@ -9,22 +9,22 @@
 </head>
 <?php
 
-session_start();
-if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibliotecaria']) || !$_SESSION['bibliotecaria']) {
-    header("Location: login.php");
-    exit();
-}
+//session_start();
+//if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibliotecaria']) || !$_SESSION['bibliotecaria']) {
+//    header("Location: login.php");
+//    exit();
+//}
 include '../php/includes/conexao.php';
 try {
     $conn = conectar();
-    $sql = "SELECT idTurmas, turma FROM Turmas";
-    $result = $conn->query($sql);
+    $sql_turmas = "SELECT idTurmas, turma FROM Turmas";
+    $result = $conn->query($sql_turmas);
     $turmas = [];
     while ($linha = $result->fetch_assoc()) {
         $turmas [] = $linha;
     }
-    $sql = "SELECT idUsuario, nome FROM CadastroAlunos ORDER BY nome ASC";
-    $result = $conn->query($sql);
+    $sql_alunos = "SELECT idUsuario, nome FROM CadastroAlunos ORDER BY nome ASC";
+    $result = $conn->query($sql_alunos);
     $alunos = [];
     while ($linha = $result->fetch_assoc()) {
         $alunos [] = $linha;

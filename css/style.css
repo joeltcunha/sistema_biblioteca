@@ -193,10 +193,10 @@ label {
 .mock-input {
     background-color: var(--input-gray);
     height: 35px;
-    border-radius: 20px;
+    border-radius: 5px;
     width: 100%;
     border: none;
-    padding: 0 15px;
+    padding: 5px 15px;
     font-size: 16px;
     outline: none;
 }
