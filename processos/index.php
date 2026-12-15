@@ -70,6 +70,13 @@ try {
         $livros_por_genero[$categoria][] = $linha;
     }
 
+    $sql = "SELECT titulo, descricao, capa_url, valor, data_inicial, data_final, local_evento, ingresso_url FROM Eventos WHERE data_final >= CURDATE() - INTERVAL 24 MONTH ORDER BY data_inicial DESC LIMIT 3";
+    $result = $conn->query($sql);
+    $eventos = [];
+    while ($linha = $result->fetch_assoc()) {
+        $eventos[] = $linha;
+    }
+
 
     $conn->close();
 } catch (Exception $e) {
@@ -131,62 +138,33 @@ try {
     </div>
   </section>
 
-  <!-- SEÇÃO 3: EVENTOS -->
-  <section id="eventos" hidden>
-    <h3 class="section-subtitle">Eventos</h3>
-    <div class="events-grid">
-      <!-- Evento 1 -->
-      <div class="event-card">
-        <div class="event-title">Exposição "Agripa Vasconcelos - 130 anos: entre sagas e memórias"</div>
-        <div class="event-body">
-          <img src="../imgs/evento1.jpg" alt="Exposição Agripa Vasconcelos" class="event-img">
-          <div class="event-info">
-            <p>A mostra apresenta aspectos da vida e da obra de Agripa Vasconcelos, reunindo memórias, narrativas e parte de sua produção literária que marcou gerações.</p>
-            <p><strong>Data Inicial:</strong> 09/04/26</p>
-            <p><strong>Data Final:</strong> 30/06/26</p>
-            <p><strong>Horário:</strong> 08:00 - 17:00</p>
-            <p><strong>Valor:</strong> Gratuito</p>
-            <p><strong>Local:</strong> Praça da Liberdade, 21 - Savassi (2º andar)</p>
-          </div>
+<!-- SEÇÃO 3: EVENTOS -->
+  <?php if (!empty($eventos)): ?>
+    <section id="eventos">
+        <h3 class="section-subtitle">Eventos</h3>
+        <div class="events-grid">
+          <?php foreach ($eventos as $evento): ?>
+            <div class="event-card">
+              <div class="event-title"><?= htmlspecialchars($evento['titulo']) ?></div>
+              <div class="event-body">
+                <img src="<?= htmlspecialchars($evento['capa_url']) ?>" alt="<?= htmlspecialchars($evento['titulo']) ?>" class="event-img">
+                <div class="event-info">
+                  <p><?= htmlspecialchars($evento['descricao']) ?></p>
+                  <p><strong>Data Inicial:</strong> <?= htmlspecialchars($evento['data_inicial']) ?></p>
+                  <p><strong>Data Final:</strong> <?= htmlspecialchars($evento['data_final']) ?></p>
+                  <p><strong>Horário:</strong> 08:00 - 17:00</p>
+                  <p><strong>Valor:</strong> <?= htmlspecialchars($evento['valor']) ? 'Gratuito' : 'R$ ' . number_format($evento['valor'], 2, ',', '.') ?></p>
+                  <p><strong>Local:</strong> <?= htmlspecialchars($evento['local_evento']) ?></p>
+                </div>
+              </div>
+              <?php if (!empty($evento['ingresso_url'] && $evento['ingresso_url'] !== 'null')): ?>
+                <a href="<?= htmlspecialchars($evento['ingresso_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn-event-blue">Ingresso</a>
+              <?php endif; ?>
+            </div>
+          <?php endforeach; ?>
         </div>
-        <button type="button" class="btn-event-blue">Ingresso</button>
-      </div>
-
-      <!-- Evento 2 -->
-      <div class="event-card">
-        <div class="event-title">17ª Noite Mineira de Museus e Bibliotecas</div>
-        <div class="event-body">
-          <img src="../imgs/evento2.jpg" alt="Noite Mineira de Museus" class="event-img">
-          <div class="event-info">
-            <p>O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.</p>
-            <p><strong>Data Inicial:</strong> 18/06/26</p>
-            <p><strong>Data Final:</strong> 18/06/26</p>
-            <p><strong>Horário:</strong> 19:00</p>
-            <p><strong>Valor:</strong> Gratuito</p>
-            <p><strong>Local:</strong> Praça da Liberdade, 21, Setor de Obras Raras e Coleções Especiais.</p>
-          </div>
-        </div>
-        <button type="button" class="btn-event-blue">Ingresso</button>
-      </div>
-
-      <!-- Evento 3 -->
-      <div class="event-card">
-        <div class="event-title">Feira Mineira do Livro</div>
-        <div class="event-body">
-          <img src="../imgs/evento3.jpg" alt="Feira Mineira do Livro" class="event-img">
-          <div class="event-info">
-            <p>O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.</p>
-            <p><strong>Data Inicial:</strong> 17/09/25</p>
-            <p><strong>Data Final:</strong> 19/09/25</p>
-            <p><strong>Horário:</strong> 09:00 - 22:00</p>
-            <p><strong>Valor:</strong> Gratuito</p>
-            <p><strong>Local:</strong> Praça da Liberdade, 21, Belo Horizonte - MG</p>
-          </div>
-        </div>
-        <button type="button" class="btn-event-blue">Ingresso</button>
-      </div>
-    </div>
-  </section>
+    </section>
+  <?php endif; ?>
 
   <!-- SEÇÃO 4: CATEGORIAS E FILTROS -->
   <section id="generos">

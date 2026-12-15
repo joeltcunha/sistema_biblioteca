@@ -662,7 +662,7 @@ footer h4 {
     font-size: 14px;
     outline: none;
 }
-.cad-input[type="date"] {
+.cad-input[type="date"], .cad-input[type="time"] {
     width: 120px !important;
     padding: 0 8px 0 12px;
     flex-shrink: 0;

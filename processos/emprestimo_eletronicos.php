@@ -158,7 +158,7 @@ date_default_timezone_set('America/Sao_Paulo');
 
       <div class="form-inline-row">
         <label class="cad-label">Horário de Entrega</label>
-        <input type="time" id="horario_emprestimo" name="horario_emprestimo" class="cad-input" style="width: 25%;" readonly value="<?= htmlspecialchars(date('H:i')) ?>">
+        <input type="time" id="horario_emprestimo" name="horario_emprestimo" class="cad-input" readonly value="<?= htmlspecialchars(date('H:i')) ?>">
       </div>
       <div class="action-buttons">
         <button type="button" class="btn-cancel">Cancelar</button>
