@@ -655,7 +655,7 @@ footer h4 {
 .cad-input {
     background-color: var(--input-gray);
     border: none;
-    border-radius: 10px;
+    border-radius: 5px;
     height: 32px;
     width: 100%;
     padding: 0 15px;
@@ -670,7 +670,7 @@ footer h4 {
 .cad-textarea {
     background-color: var(--input-gray);
     border: none;
-    border-radius: 10px;
+    border-radius: 5px;
     width: 100%;
     padding: 12px 15px;
     font-size: 14px;

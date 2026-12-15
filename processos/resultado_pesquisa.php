@@ -1,11 +1,11 @@
 <?php
 include "../php/includes/conexao.php";
-session_start();
-if (!isset($_SESSION['login']) || !$_SESSION['login']) {
-    header("Location: login.php");
-
-    exit();
-}
+//session_start();
+//if (!isset($_SESSION['login']) || !$_SESSION['login']) {
+//    header("Location: login.php");
+//
+//    exit();
+//}
 try {
 $conn = conectar();
 

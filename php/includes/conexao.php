@@ -7,7 +7,7 @@ function conectar(){
     $servername = "localhost";
     $username = "root";
     $password = "";
-    $dbname = "SistemaBiblioteca";
+    $dbname = "sistemabiblioteca";
 
     try {
         $conn = new mysqli($servername, $username, $password, $dbname);

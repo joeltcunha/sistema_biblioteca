@@ -52,7 +52,7 @@
                     </li>
                 </ul>
                 <div class="row align-items-end"></div>
-                    <form action="resultado_pesquisa.php" method="get" class="d-flex" role="search">
+                    <form action="processos/resultado_pesquisa.php" method="get" class="d-flex" role="search">
                         <input class="form-control me-2" type="search" placeholder="título, autor, editora" aria-label="Search"/>
                         <button class="btn btn-outline-success text-white" type="submit">Pesquisar</button>
                     </form>

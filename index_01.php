@@ -11,7 +11,7 @@ try {
     <title>Sistema Bilbioteca - E.E. Maria Luiza Miranda Bastos</title>
 </head>
 <body>
-<?php include "php/includes/header_inicial.php"?>
+<?php include "php/includes/header.php"?>
 
 <main>
 <!--    CARROSSEL-->
