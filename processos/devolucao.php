@@ -96,6 +96,8 @@ try {
         value="
         <?php if (($_GET['devolucao'] ?? '') === 'sucesso'): ?>
         <?= htmlspecialchars('Devolvido') ?>
+        <?php elseif (($_GET['devolucao'] ?? '') === 'renovado'): ?>
+        <?= htmlspecialchars('Renovado') ?>
         <?php elseif (($_GET['devolucao'] ?? '') === 'falhou'): ?>
         <?= htmlspecialchars('Não foi possível registrar a devolução') ?>
         <?php endif; ?>">
@@ -103,6 +105,7 @@ try {
 
       <div class="action-buttons">
         <button type="button" id="btn-cancel" class="btn-cancel">Cancelar</button>
+        <button type="submit" id="btn-renovar" class="btn-blue" formaction="../php/processos/renovar.php">Renovar</button>
         <button type="submit" class="btn-submit">Confirmar Devolução</button>
       </div>
 

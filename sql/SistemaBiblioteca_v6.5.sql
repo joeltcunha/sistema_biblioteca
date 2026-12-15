@@ -201,7 +201,7 @@ CREATE TABLE `emprestimoMaterial` (
 CREATE TABLE `itensAcompanham` (
   `idItensAcompanham` INT NOT NULL AUTO_INCREMENT,
   `idMaterial` INT NOT NULL,
-  `Item` VARCHAR(45) NOT NULL,
+  `Item` VARCHAR(255) NOT NULL,
   PRIMARY KEY (`idItensAcompanham`, `idMaterial`),
   FOREIGN KEY (`idMaterial`) REFERENCES `Material` (`idMaterial`)
   );
@@ -305,6 +305,22 @@ CREATE TABLE `Genero_has_Livros` (
   FOREIGN KEY (`idCadastroFuncionarios`) REFERENCES `CadastroFuncionarios` (`idCadastroFuncionarios`),
   FOREIGN KEY (`idCadastroBibliotecarias`) REFERENCES `CadastroBibliotecarias` (`idCadastroBibliotecarias`)
   );
+
+  CREATE TABLE `Eventos` (
+  `idEvento` INT NOT NULL AUTO_INCREMENT,
+  `titulo` VARCHAR(255) NOT NULL,
+  `local_evento` VARCHAR(255) NOT NULL,
+  `valor` DECIMAL(10,2) NULL,
+  `data_inicial` DATE NOT NULL,
+  `data_final` DATE NOT NULL,
+  `horario_inicial` TIME NOT NULL,
+  `descricao` TEXT NOT NULL,
+  `ingresso_url` VARCHAR(500) NULL,
+  `capa_url` VARCHAR(500) NOT NULL,
+  `createdAt` TIMESTAMP NULL,
+  `updatedAt` TIMESTAMP NULL,
+  PRIMARY KEY (`idEvento`)
+  );
  
 
 -- INSERT INTO Autor(nome_autor) VALUE ("José de Alencar"),("Guimarães Rosa"),("Ailton Krenak"),("Machado de Assis"),("Clarice Lispector");
@@ -390,6 +406,10 @@ INSERT INTO `Genero_has_Livros` (`idGenero`, `idLivro`) VALUES
 (8, 19), (4, 19), -- Crime e Castigo: Clássicos, Suspense
 (6, 20);          -- Casais Inteligentes: Finanças
 
+INSERT INTO `Eventos`(`titulo`, `local_evento`, `data_inicial`, `data_final`, `horario_inicial`, `descricao`, `ingresso_url`, `capa_url`) VALUES
+('Exposição "Agripa Vasconcelos - 130 anos: entre sagas e memórias"', 'Praça da Liberdade, 21 - Savassi (2º andar)', '2026-04-09', '2026-06-30', '08:00:00', 'A mostra apresenta aspectos da vida e da obra de Agripa Vasconcelos, reunindo memórias, narrativas e parte de sua produção literária que marcou gerações.', '', 'https://www.bibliotecapublica.mg.gov.br/wp-content/uploads/2026/03/Agripa-Vasconcelos-cartaz-724x1024.png'),
+('17ª Noite Mineira de Museus e Bibliotecas', 'Praça da Liberdade, 21, Setor de Obras Raras e Coleções Especiais.', '2026-06-18', '2026-06-18', '19:00:00', 'O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.', '', 'https://www.bibliotecapublica.mg.gov.br/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-11-at-11.51.16-768x960.jpeg'),
+('Feira Mineira do Livro', 'Praça da Liberdade, 21, Belo Horizonte - MG', '2025-09-17', '2025-09-19', '09:00:00', 'O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.', 'https://www.sympla.com.br/evento/feira-mineira-do-livro/3088260', 'https://images.sympla.com.br/68a60a6198a95.png');
 
 
 /*

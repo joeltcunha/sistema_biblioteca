@@ -10,6 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $dados = $_POST;
 
     if (isset($dados['itens_acompanham'])) {
+        $itens_acompanham = $dados['itens_acompanham'];
         unset($dados['itens_acompanham']);
     }
 
@@ -23,8 +24,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $colunas = array_keys($dados);
     $valores = array_values($dados);
 
-    $resultado = funcao_insert($colunas, $valores, $tabela);
-    if ($resultado !== false) {
+    $idMaterial = funcao_insert($colunas, $valores, $tabela);
+
+    if ($idMaterial !== false) {
+        if (isset($itens_acompanham) && !empty($itens_acompanham)) {
+            $resultado = funcao_insert(['idMaterial', 'Item'], [$idMaterial, $itens_acompanham], 'itensAcompanham');
+            if ($resultado === false) {
+                http_response_code(500);
+                exit("Erro ao cadastrar o material.");
+            }
+        }
         header("Location: ../../retornos/operacao_sucesso.php");
         exit();
     } else {
