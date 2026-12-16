@@ -1,13 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Devolução de Livro</title>
-  <link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
-  <link rel="stylesheet" href="../css/style.css">
+<?php
+include  '../php/includes/head_main.php';
+?>
+<link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/style_new.css">
+
+<title>EEMLMB - Login</title>
+
 </head>
-<body class="body-processo">
+<body class="body-cadastro">
+<?php
+include  '../php/includes/header.php';
+?>
+
 <?php
 session_start();
 if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibliotecaria']) || !$_SESSION['bibliotecaria']) {
@@ -114,24 +119,9 @@ try {
   </main>
 </div>
 
-<footer>
-  <div class="footer-content-wrapper">
-    <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
-    <div class="footer-links">
-      <a href="../index.php">INÍCIO</a>
-      <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
-    </div>
-    <div class="footer-info">
-      Rua São José do Jacuri, 60 - Planalto - Belo Horizonte - MG | CEP 31720-370 | (31) 3443 7477<br>
-      ©2026 E.E. MLMB. Todos os direitos reservados.
-    </div>
-  </div>
-  <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram%20(1).png" alt="Instagram"></a>
-    <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
-    <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
-  </div>
-</footer>
+<?php
+include "../php/includes/footer-main.php";
+?>
 <script>
   document.querySelector('.btn-cancel').addEventListener('click', function() {
       window.location.href = '../index.php';

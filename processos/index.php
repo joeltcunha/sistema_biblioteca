@@ -70,12 +70,12 @@ try {
         $livros_por_genero[$categoria][] = $linha;
     }
 
-    $sql = "SELECT titulo, descricao, capa_url, valor, data_inicial, data_final, local_evento, ingresso_url FROM Eventos WHERE data_final >= CURDATE() - INTERVAL 24 MONTH ORDER BY data_inicial DESC LIMIT 3";
-    $result = $conn->query($sql);
-    $eventos = [];
-    while ($linha = $result->fetch_assoc()) {
-        $eventos[] = $linha;
-    }
+//    $sql = "SELECT titulo, descricao, capa_url, valor, data_inicial, data_final, local_evento, ingresso_url FROM Eventos WHERE data_final >= CURDATE() - INTERVAL 24 MONTH ORDER BY data_inicial DESC LIMIT 3";
+//    $result = $conn->query($sql);
+//    $eventos = [];
+//    while ($linha = $result->fetch_assoc()) {
+//        $eventos[] = $linha;
+//    }
 
 
     $conn->close();
@@ -87,6 +87,10 @@ try {
 <!DOCTYPE html>
 
 <?php include "../php/includes/head_main.php" ?>
+<link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/style_new.css">
+
 <title>E.E. MAria Luiza Miranda Bastos - Sistema de Biblioteca</title>
 </head>
 <body>
@@ -139,32 +143,32 @@ try {
   </section>
 
 <!-- SEÇÃO 3: EVENTOS -->
-  <?php if (!empty($eventos)): ?>
-    <section id="eventos">
-        <h3 class="section-subtitle">Eventos</h3>
-        <div class="events-grid">
-          <?php foreach ($eventos as $evento): ?>
-            <div class="event-card">
-              <div class="event-title"><?= htmlspecialchars($evento['titulo']) ?></div>
-              <div class="event-body">
-                <img src="<?= htmlspecialchars($evento['capa_url']) ?>" alt="<?= htmlspecialchars($evento['titulo']) ?>" class="event-img">
-                <div class="event-info">
-                  <p><?= htmlspecialchars($evento['descricao']) ?></p>
-                  <p><strong>Data Inicial:</strong> <?= htmlspecialchars($evento['data_inicial']) ?></p>
-                  <p><strong>Data Final:</strong> <?= htmlspecialchars($evento['data_final']) ?></p>
-                  <p><strong>Horário:</strong> 08:00 - 17:00</p>
-                  <p><strong>Valor:</strong> <?= htmlspecialchars($evento['valor']) ? 'Gratuito' : 'R$ ' . number_format($evento['valor'], 2, ',', '.') ?></p>
-                  <p><strong>Local:</strong> <?= htmlspecialchars($evento['local_evento']) ?></p>
-                </div>
-              </div>
-              <?php if (!empty($evento['ingresso_url'] && $evento['ingresso_url'] !== 'null')): ?>
-                <a href="<?= htmlspecialchars($evento['ingresso_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn-event-blue">Ingresso</a>
-              <?php endif; ?>
-            </div>
-          <?php endforeach; ?>
-        </div>
-    </section>
-  <?php endif; ?>
+<!--  --><?php //if (!empty($eventos)): ?>
+<!--    <section id="eventos">-->
+<!--        <h3 class="section-subtitle">Eventos</h3>-->
+<!--        <div class="events-grid">-->
+<!--          --><?php //foreach ($eventos as $evento): ?>
+<!--            <div class="event-card">-->
+<!--              <div class="event-title">--><?php //= htmlspecialchars($evento['titulo']) ?><!--</div>-->
+<!--              <div class="event-body">-->
+<!--                <img src="--><?php //= htmlspecialchars($evento['capa_url']) ?><!--" alt="--><?php //= htmlspecialchars($evento['titulo']) ?><!--" class="event-img">-->
+<!--                <div class="event-info">-->
+<!--                  <p>--><?php //= htmlspecialchars($evento['descricao']) ?><!--</p>-->
+<!--                  <p><strong>Data Inicial:</strong> --><?php //= htmlspecialchars($evento['data_inicial']) ?><!--</p>-->
+<!--                  <p><strong>Data Final:</strong> --><?php //= htmlspecialchars($evento['data_final']) ?><!--</p>-->
+<!--                  <p><strong>Horário:</strong> 08:00 - 17:00</p>-->
+<!--                  <p><strong>Valor:</strong> --><?php //= htmlspecialchars($evento['valor']) ? 'Gratuito' : 'R$ ' . number_format($evento['valor'], 2, ',', '.') ?><!--</p>-->
+<!--                  <p><strong>Local:</strong> --><?php //= htmlspecialchars($evento['local_evento']) ?><!--</p>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--              --><?php //if (!empty($evento['ingresso_url'] && $evento['ingresso_url'] !== 'null')): ?>
+<!--                <a href="--><?php //= htmlspecialchars($evento['ingresso_url']) ?><!--" target="_blank" rel="noopener noreferrer" class="btn-event-blue">Ingresso</a>-->
+<!--              --><?php //endif; ?>
+<!--            </div>-->
+<!--          --><?php //endforeach; ?>
+<!--        </div>-->
+<!--    </section>-->
+<!--  --><?php //endif; ?>
 
   <!-- SEÇÃO 4: CATEGORIAS E FILTROS -->
   <section id="generos">
