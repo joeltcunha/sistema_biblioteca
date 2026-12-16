@@ -43,12 +43,13 @@ date_default_timezone_set('America/Sao_Paulo');
       $alunos[] = $linha;
     }
 
-    $sql = "SELECT EM.idEmprestimoMaterial, EM.turma, EM.horario_emprestimo, EM.createdAt, EM.idUsuario, EM.idCadastroFuncionarios, C.nome AS nomeAluno, F.nome AS nomeProfessor, MHS.idMaterial, M.nome AS nomeMaterial
+    $sql = "SELECT EM.idEmprestimoMaterial, EM.turma, EM.horario_emprestimo, EM.createdAt, EM.idUsuario, EM.idCadastroFuncionarios, C.nome AS nomeAluno, F.nome AS nomeProfessor, MHS.idMaterial, M.nome AS nomeMaterial, I.item AS itens
             FROM emprestimoMaterial EM
             LEFT JOIN CadastroAlunos C ON EM.idUsuario = C.idUsuario
             LEFT JOIN CadastroFuncionarios F ON EM.idCadastroFuncionarios = F.idCadastroFuncionarios
             LEFT JOIN Material_has_EmprestimoMaterial MHS ON EM.idEmprestimoMaterial = MHS.idEmprestimoMaterial
             LEFT JOIN Material M ON MHS.idMaterial = M.idMaterial
+            LEFT JOIN itensAcompanham I ON MHS.idMaterial = I.idMaterial
             WHERE EM.horario_devolucao IS NULL
             ORDER BY EM.createdAt ASC";
     $result = $conn->query($sql);
@@ -78,7 +79,7 @@ date_default_timezone_set('America/Sao_Paulo');
     <h1>EEMLMB</h1>
   </div>
   <nav>
-    <a href="../index.php">INÍCIO</a>
+    <a href="../index_01.php">INÍCIO</a>
     <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
     <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
     <a href="emprestimo_livro.php">EMPRÉSTIMOS</a>
@@ -185,7 +186,7 @@ date_default_timezone_set('America/Sao_Paulo');
                 <span><?= $emprestimo['nomeAluno'] ?? '-'?></span>
                 <span><?= $emprestimo['turma'] ?? '-' ?></span>
                 <span><?= $emprestimo['horario_emprestimo'] ?></span>
-                <span><?= $emprestimo['nomeMaterial'] ?></span>
+                <span><?= $emprestimo['nomeMaterial'] /*. '(' . $emprestimo['itens'] . ')'*/ ?></span>
                 <span>
                   <form action="../php/processos/devolver_material.php" method="POST" class="devolucao-form">
                     <input type="hidden" name="idEmprestimoMaterial" value="<?= $emprestimo['idEmprestimoMaterial'] ?>">
@@ -204,7 +205,7 @@ date_default_timezone_set('America/Sao_Paulo');
   <div class="footer-content-wrapper">
     <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
     <div class="footer-links">
-      <a href="../index.php">INÍCIO</a>
+      <a href="../index_01.php">INÍCIO</a>
       <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
     </div>
     <div class="footer-info">
@@ -221,7 +222,7 @@ date_default_timezone_set('America/Sao_Paulo');
 
 <script>
   document.querySelector('.btn-cancel').addEventListener('click', function() {
-    window.location.href = '../index.php';
+    window.location.href = '../index_01.php';
   });
 
   function sincronizarDatalist(inputId, hiddenId, datalistId) {

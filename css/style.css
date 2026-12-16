@@ -1140,7 +1140,7 @@ footer h4 {
 
 .tabela-eletronicos .table-header,
 .tabela-eletronicos .table-row {
-    grid-template-columns: 11% 16% 16% 12.5% 14% 15% 15.5%;
+    grid-template-columns: 10.5% 16% 16% 12.5% 14% 15.5% 15.5%;
 }
 
 .tabela-eletronicos .table-header > span + span,

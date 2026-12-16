@@ -35,7 +35,7 @@ include '../php/includes/conexao.php';
     <h1>EEMLMB</h1>
   </div>
   <nav>
-    <a href="../index.php">INÍCIO</a>
+    <a href="../index_01.php">INÍCIO</a>
     <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
     <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
     <a href="emprestimo_livro.php">EMPRÉSTIMOS</a>
@@ -139,7 +139,7 @@ include '../php/includes/conexao.php';
   <div class="footer-content-wrapper">
     <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
     <div class="footer-links">
-      <a href="../index.php">INÍCIO</a>
+      <a href="../index_01.php">INÍCIO</a>
       <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
     </div>
     <div class="footer-info">

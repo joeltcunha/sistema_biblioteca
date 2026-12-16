@@ -9,81 +9,9 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 
 include("../php/includes/conexao.php");
 try {
-    $conn = conectar();
-    $sql = "SELECT 
-		        L.idLivro, L.titulo, L.descricao, L.capa_url,
-            GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
-            GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
-            FROM Livros L
-            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
-            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
-            LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
-            LEFT JOIN Genero G ON GL.idGenero = G.idGenero
-            WHERE L.status = 1
-            GROUP BY L.idLivro, L.titulo, L.descricao, L.capa_url, L.createdAt
-            ORDER BY L.createdAt DESC LIMIT 10";
-    $result = $conn->query($sql);
-    $novidades = [];
-    while ($linha = $result->fetch_assoc()) {
-        $novidades [] = $linha;
-    }
-
-    $sql = "SELECT 
-		        L.idLivro, L.titulo, L.descricao, L.capa_url,
-            GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
-            GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero,
-            COUNT(DISTINCT EL.idEmprestimoLivro) AS total_emprestimos
-            FROM Livros L
-            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
-            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
-            LEFT JOIN Genero_has_Livros GL ON L.idLivro = GL.idLivro
-            LEFT JOIN Genero G ON GL.idGenero = G.idGenero
-            LEFT JOIN emprestimoLivro EL ON L.idLivro = EL.idLivro
-            WHERE L.status = 1
-            GROUP BY L.idLivro, L.titulo, L.descricao, L.capa_url
-            ORDER BY total_emprestimos DESC, L.titulo ASC
-            LIMIT 10";
-    $result = $conn->query($sql);
-    $top10 = [];
-    while ($linha = $result->fetch_assoc()) {
-        $top10 [] = $linha;
-    }
-
-    $sql = "SELECT 
-                G_filtro.nome_genero AS categoria_atual,
-                L.idLivro, L.titulo, L.descricao, L.capa_url,
-                GROUP_CONCAT(DISTINCT A.nome_autor SEPARATOR ', ') AS nome_autor, 
-                GROUP_CONCAT(DISTINCT G.nome_genero SEPARATOR ', ') AS nome_genero
-            FROM Genero G_filtro
-            INNER JOIN Genero_has_Livros GL_filtro ON G_filtro.idGenero = GL_filtro.idGenero
-            INNER JOIN Livros L ON GL_filtro.idLivro = L.idLivro AND L.status = 1
-            LEFT JOIN Autor_has_Livros AL ON L.idLivro = AL.idLivro
-            LEFT JOIN Autor A ON AL.idAutor = A.idAutor
-            LEFT JOIN Genero_has_Livros GL_todos ON L.idLivro = GL_todos.idLivro
-            LEFT JOIN Genero G ON GL_todos.idGenero = G.idGenero
-            GROUP BY G_filtro.nome_genero, L.idLivro, L.titulo, L.descricao, L.capa_url
-            ORDER BY G_filtro.nome_genero ASC, L.titulo ASC";
-    $result = $conn->query($sql);
-    $livros_por_genero = [];
-    while ($linha = $result->fetch_assoc()) {
-        $categoria = $linha['categoria_atual'];
-        $livros_por_genero[$categoria][] = $linha;
-    }
-
-    $sql = "SELECT titulo, descricao, capa_url, valor, data_inicial, data_final, local_evento, ingresso_url FROM Eventos WHERE data_final >= CURDATE() - INTERVAL 24 MONTH ORDER BY data_inicial DESC LIMIT 3";
-    $result = $conn->query($sql);
-    $eventos = [];
-    while ($linha = $result->fetch_assoc()) {
-        $eventos[] = $linha;
-    }
-
-
-    $conn->close();
-} catch (Exception $e) {
-    echo "Erro: " . $e->getMessage();
-}
-
+$conn = conectar();
 ?>
+
 <!DOCTYPE html>
 
 <?php include "../php/includes/head_main.php" ?>
@@ -96,130 +24,217 @@ try {
     <hr>
 
 
-<main>
-  <!-- SEÇÃO 1: NOVIDADES -->
-  <section id="novidades">
-    <h3 class="section-subtitle">Novidades</h3>
-    <div class="books-grid">
-      <?php foreach ($novidades as $livro): ?>
-      <div class="book-card">
-        <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
-        <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
-        <div class="book-card-details">
-            <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
-            <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
-            <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
-            <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
-        </div>
-        <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </section>
-
-  <!-- SEÇÃO 2: TOP 10 LIVROS ALUGADOS -->
-  <section id="top10">
-    <h3 class="section-subtitle">Top 10 livros alugados</h3>
-    <div class="books-grid">
-      <?php if (empty($top10)) $top10 = $novidades; ?>
-        <?php foreach ($top10 as $livro): ?>
-            <div class="book-card">
-                <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
-                <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
-                <div class="book-card-details">
-                    <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
-                    <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
-                    <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
-                    <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="read-more">Leia mais...</a>
+    <main>
+        <!--    CARROSSEL-->
+        <div id="carouselAutoplaying" class="carousel slide mt-1 carousel-dark" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="../imgs/library_05.jpg" class="d-block img-fluid rounded mx-auto w-100 h-50" alt="..." >
                 </div>
-                <a href=<?= "../usuarios/visualizarLivro.php?idLivro=" . $livro['idLivro'] ?> class="btn-cyan">Quero pegar</a>
-            </div>
-        <?php endforeach; ?>
-    </div>
-  </section>
-
-<!-- SEÇÃO 3: EVENTOS -->
-  <?php if (!empty($eventos)): ?>
-    <section id="eventos">
-        <h3 class="section-subtitle">Eventos</h3>
-        <div class="events-grid">
-          <?php foreach ($eventos as $evento): ?>
-            <div class="event-card">
-              <div class="event-title"><?= htmlspecialchars($evento['titulo']) ?></div>
-              <div class="event-body">
-                <img src="<?= htmlspecialchars($evento['capa_url']) ?>" alt="<?= htmlspecialchars($evento['titulo']) ?>" class="event-img">
-                <div class="event-info">
-                  <p><?= htmlspecialchars($evento['descricao']) ?></p>
-                  <p><strong>Data Inicial:</strong> <?= htmlspecialchars($evento['data_inicial']) ?></p>
-                  <p><strong>Data Final:</strong> <?= htmlspecialchars($evento['data_final']) ?></p>
-                  <p><strong>Horário:</strong> 08:00 - 17:00</p>
-                  <p><strong>Valor:</strong> <?= htmlspecialchars($evento['valor']) ? 'Gratuito' : 'R$ ' . number_format($evento['valor'], 2, ',', '.') ?></p>
-                  <p><strong>Local:</strong> <?= htmlspecialchars($evento['local_evento']) ?></p>
+                <div class="carousel-item">
+                    <img src="../imgs/library_06.jpg" class="d-block img-fluid rounded mx-auto w-100" alt="..." >
                 </div>
-              </div>
-              <?php if (!empty($evento['ingresso_url'] && $evento['ingresso_url'] !== 'null')): ?>
-                <a href="<?= htmlspecialchars($evento['ingresso_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn-event-blue">Ingresso</a>
-              <?php endif; ?>
+                <div class="carousel-item">
+                    <img src="../imgs/library_07.jpg" class="d-block img-fluid rounded mx-auto w-100" alt="..." >
+                </div>
+                <div class="carousel-item">
+                    <img src="./imgs/library_04.jpg" class="d-block img-fluid rounded mx-auto w-100" alt="...">
+                </div>
             </div>
-          <?php endforeach; ?>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselAutoplaying" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselAutoplaying" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
         </div>
-    </section>
-  <?php endif; ?>
 
-  <!-- SEÇÃO 4: CATEGORIAS E FILTROS -->
-  <section id="generos">
-    <select class="cad-input" style="width: 20%; margin-bottom: 10px" id="genero" name="genero">
-      <option value="todos">Todos os Gêneros</option>
-        <?php foreach (array_keys($livros_por_genero) as $nome_genero): ?>
-          <?php $id_genero = strtolower(str_replace(' ', '-', $nome_genero)); ?>
-            <option value="<?= htmlspecialchars($id_genero) ?>">
-                <?= htmlspecialchars($nome_genero) ?>
-            </option>
-        <?php endforeach; ?>
-    </select>
+        <!-- SEÇÃO 1: NOVIDADES -->
+        <section id="novidades" class="novidades">
+            <h3 class="section-subtitle">Novidades</h3>
+            <div class="container-fluid">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3">
+                    <?php
 
-    <?php foreach ($livros_por_genero as $genero => $livros): ?>
-       <?php $id_genero = strtolower(str_replace(' ', '-', $genero)); ?>
-       <div class="genero-secao" id="secao-<?= htmlspecialchars($id_genero) ?>">
-        <h3 class="section-subtitle"><?= htmlspecialchars($genero) ?></h3>
-        <div class="books-grid">
-          <?php foreach ($livros as $livro): ?>
-            <div class="book-card">
-              <div class="book-card-title"><?= htmlspecialchars($livro['titulo']) ?></div>
-              <img src="<?= $livro['capa_url'] ?>" alt="<?= htmlspecialchars($livro['titulo']) ?>" class="book-card-cover">
-              <div class="book-card-details">
-                  <p><strong>Autor:</strong> <?= htmlspecialchars($livro['nome_autor']) ?></p>
-                  <p><strong>Gênero:</strong> <?= htmlspecialchars($livro['nome_genero']) ?></p>
-                  <p class="desc">Descrição: <?= htmlspecialchars($livro['descricao']) ?></p>
-                  <a href="../usuarios/visualizarLivro.php?idLivro=<?= $livro['idLivro'] ?>" class="read-more">Leia mais...</a>
-              </div>
-              <a href="../usuarios/visualizarLivro.php?idLivro=<?= $livro['idLivro'] ?>" class="btn-cyan">Quero pegar</a>
+                    $sql = "select AL.idAutor, AL.idLivro, L.idLivro, L.titulo, A.nome_autor, ED.nome_editora, L.capa_url
+            from autor_has_livros AL
+            inner join livros L on AL.idLivro = L.idLivro
+            inner join autor A on AL.idAutor = A.idAutor
+            inner join editora ED on ED.idEditora = L.idEditora
+            where L.status = '2' limit 10;";
+
+                    $result = $conn->query($sql);
+                    $livros = [];
+                    if ($result->num_rows > 0) {
+                        while ($linha = $result->fetch_assoc()) {
+                            $livros [] = $linha;
+
+                            ?>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <img src="<?php echo '../' . $linha['capa_url'] ?>" class="card-img-top img-fluid m-auto py-2" alt="...">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><?php echo $linha['titulo'] ?></h5>
+                                        <p class="card-text novidades_p">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam finibus ullamcorper tortor, sed dictum diam feugiat at. Morbi dapibus vel quam et maximus. Vivamus ut justo eget turpis tempor tristique. </p>
+                                        <p class="novidades_p"><strong>Autor: </strong><?php echo $linha['nome_autor'] ?></p>
+                                        <p class="novidades_p"><strong>Gênero: </strong>Romance</p>
+                                        <p class="novidades_p"><strong>Id Livro: </strong><?php echo $linha['idLivro'] ?></p>
+                                    </div>
+                                    <div class="card-footer footer-card">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item footer-card">
+                                                <a href="<?= "../usuarios/visualizarLivro.php?idLivro=" . $linha['idLivro'] ?>"
+                                                   class="btn w-100 m-auto p-1"><p>Leia mais...</p></a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <?php
+                        }
+                    }
+
+                    ?>
+                </div>
             </div>
-          <?php endforeach; ?>
-        </div>
-        </div>
-    <?php endforeach; ?>
-  </section>
-</main>
+        </section>
+        <section id="top10">
+            <h3 class="section-subtitle">Top 10 livros mais alugados</h3>
+            <div class="container-fluid">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-3">
+                    <?php
+                    $sql_top_10 = "select
+                count(EL.idLivro) as Total,
+                EL.data_emprestimo,
+                EL.data_entrega,
+                AL.idLivro,
+                AL.idAutor,
+                L.titulo,
+                A.nome_autor,
+                L.descricao,
+                L.capa_url
+            from emprestimolivro EL 
+            join autor_has_livros AL on EL.idLivro = AL.idLivro
+            join livros L on AL.idLivro = L.idLivro
+            join autor A on AL.idAutor = A.idAutor
+            group by EL.idLivro order by Total desc limit 10";
 
-<footer>
-  <div class="footer-content-wrapper">
-    <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
-    <div class="footer-links">
-      <a href="index.php">INÍCIO</a>
-      <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
-    </div>
-    <div class="footer-info">
-      Rua São José do Jacuri, 60 - Planalto - Belo Horizonte - MG | CEP 31720-370 | (31) 3443 7477<br>
-      ©2026 E.E. MLMB. Todos os direitos reservados.
-    </div>
-  </div>
-  <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram (1).png" alt="Instagram"></a>
-    <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
-    <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
-  </div>
-</footer>
+                    $result = $conn->query($sql_top_10);
+                    $top10 = [];
+                    while ($linha_top10 = $result->fetch_assoc()) {
+                        $top10[] = $linha_top10;
+                    }
+                    $i = 0;
+                    foreach ($top10 as $linha_top10) {
+                    $i ++;
+                    ?>
+
+                    <div class="col">
+                        <div class="card h-100">
+                            <card class="card-title text-center py-2 fw-bold bg-dark text-white"><?php echo "Posição: ". $i; ?></card>
+
+                            <img src="<?php echo '../' . $linha_top10['capa_url'] ?>" class="card-img-top img-fluid m-auto py-0" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title"><?php echo $linha_top10['titulo'] ?></h5>
+                                <p class="card-text novidades_p">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
+                                    finibus ullamcorper tortor, sed dictum diam feugiat at. Morbi dapibus vel quam et maximus.
+                                    Vivamus ut justo eget turpis tempor tristique. </p>
+                                <p class="novidades_p"><strong>Autor: </strong><?php echo $linha_top10['nome_autor'] ?></p>
+                                <p class="novidades_p"><strong>Gênero: </strong>Romance</p>
+                                <p class="novidades_p"><strong>Id Livro: </strong><?php echo $linha_top10['idLivro'] ?></p>
+                            </div>
+                            <div class="card-footer footer-card">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item footer-card">
+                                        <a href="<?= "../usuarios/visualizarLivro.php?idLivro=" . $linha_top10['idLivro'] ?>"
+                                           class="btn w-100 m-auto p-1"><p>Leia mais...</p></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <?php
+
+    }
+
+    $conn->close();
+    } catch (Exception $e) {
+        echo "Erro: " . $e->getMessage();
+    }
+    ?>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: EVENTOS -->
+        <section id="eventos">
+            <h3 class="section-subtitle">Eventos</h3>
+            <div class="container-fluid">
+                <div class="card-group justify-content-around">
+                    <div class="card m-3" style="max-width: 540px;">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="../imgs/agripa.png" class="img-fluid rounded-start" alt="...">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Box Agripa Vasconcelos</h5>
+                                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                    <p class="card-text"><small class="text-body-secondary">Data: de 03 a 10 de maio</small></p>
+                                    <p class="card-text"><small class="text-body-secondary">Local: Centerminas Expo</small></p>
+                                    <p class="card-text"><small class="text-body-secondary">Horário: 9h as 22h</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card m-3" style="max-width: 540px"">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="../imgs/bienal_mineira_do_livro.jpg" class="img-fluid rounded-start" alt="...">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Bienal Mineira do Livro</h5>
+                                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                                <p class="card-text"><small class="text-body-secondary">Data: de 03 a 10 de maio</small></p>
+                                <p class="card-text"><small class="text-body-secondary">Local: Centerminas Expo</small></p>
+                                <p class="card-text"><small class="text-body-secondary">Horário: 9h as 22h</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+
+
+            <br>
+            <hr>
+
+    </main>
+
+    <footer>
+        <div class="footer-content-wrapper">
+            <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
+            <div class="footer-links">
+                <a href="index.php">INÍCIO</a>
+                <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
+            </div>
+            <div class="footer-info">
+                Rua São José do Jacuri, 60 - Planalto - Belo Horizonte - MG | CEP 31720-370 | (31) 3443 7477<br>
+                ©2026 E.E. MLMB. Todos os direitos reservados.
+            </div>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram (1).png" alt="Instagram"></a>
+            <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
+            <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
 <script>
   document.getElementById('genero').addEventListener('change', function() {
       const valorSelecionado = this.value;

@@ -37,12 +37,12 @@ include '../php/includes/conexao.php';
     <h1>EEMLMB</h1>
   </div>
   <nav>
-    <a href="../index.php">INÍCIO</a>
+    <a href="../index_01.php">INÍCIO</a>
     <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-    <a href="../index.php#novidades">NOVIDADES</a>
-    <a href="../index.php#top10">TOP 10</a>
-    <a href="../index.php#eventos">EVENTOS</a>
-    <a href="../index.php#generos">GÊNEROS</a>
+    <a href="../index_01.php#novidades">NOVIDADES</a>
+    <a href="../index_01.php#top10">TOP 10</a>
+    <a href="../index_01.php#eventos">EVENTOS</a>
+    <a href="../index_01.php#generos">GÊNEROS</a>
   </nav>
   <div class="header-right">
     <div class="user-icon">
@@ -126,7 +126,7 @@ include '../php/includes/conexao.php';
     </div>
 
     <div class="cad-buttons">
-      <button type="reset" class="btn-cancel">Cancelar</button>
+      <button type="reset" class="btn-cancel" id="btn-cancel">Cancelar</button>
       <button type="submit" class="btn-submit">Cadastrar</button>
     </div>
   </form>
@@ -136,7 +136,7 @@ include '../php/includes/conexao.php';
   <div class="footer-content-wrapper">
     <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
     <div class="footer-links">
-      <a href="../index.php">INÍCIO</a>
+      <a href="../index_01.php">INÍCIO</a>
       <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
     </div>
     <div class="footer-info">
@@ -152,6 +152,11 @@ include '../php/includes/conexao.php';
 </footer>
 
 <script>
+
+   document.getElementById('btn-cancel').addEventListener('click', function() {
+        window.location.href = '../processos/login.php';
+   });
+
   const telefone = document.getElementById('telefone');
 
   telefone.addEventListener('input', function () {

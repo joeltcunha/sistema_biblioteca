@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="MessDetector">
+    <phpmd_settings>
+      <phpmd_by_interpreter asDefaultInterpreter="true" interpreter_id="11e707c5-9bf7-4342-a0f8-198a3a150128" timeout="30000" />
+    </phpmd_settings>
+  </component>
   <component name="MessDetectorOptionsConfiguration">
     <option name="transferred" value="true" />
   </component>
@@ -12,22 +17,11 @@
   </component>
   <component name="PhpCodeSniffer">
     <phpcs_settings>
-      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="f7a9b83c-11eb-4ffb-8be2-fb701d5c6d35" timeout="30000" />
+      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="11e707c5-9bf7-4342-a0f8-198a3a150128" timeout="30000" />
     </phpcs_settings>
-  </component>
-  <component name="PhpProjectSharedConfiguration" php_language_level="8.6" />
-  <component name="PhpStan">
-    <PhpStan_settings>
-      <phpstan_by_interpreter asDefaultInterpreter="true" interpreter_id="f7a9b83c-11eb-4ffb-8be2-fb701d5c6d35" timeout="60000" />
-    </PhpStan_settings>
   </component>
   <component name="PhpStanOptionsConfiguration">
     <option name="transferred" value="true" />
-  </component>
-  <component name="Psalm">
-    <Psalm_settings>
-      <psalm_fixer_by_interpreter asDefaultInterpreter="true" interpreter_id="f7a9b83c-11eb-4ffb-8be2-fb701d5c6d35" timeout="60000" />
-    </Psalm_settings>
   </component>
   <component name="PsalmOptionsConfiguration">
     <option name="transferred" value="true" />

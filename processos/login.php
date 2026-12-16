@@ -16,12 +16,12 @@
         <h1>EEMLMB</h1>
     </div>
     <nav>
-        <a href="../index.php">INÍCIO</a>
+        <a href="../index_01.php">INÍCIO</a>
         <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-        <a href="../index.php#novidades">NOVIDADES</a>
-        <a href="../index.php#top10">TOP 10</a>
-        <a href="../index.php#eventos">EVENTOS</a>
-        <a href="../index.php#generos">GÊNEROS</a>
+        <a href="../index_01.php#novidades">NOVIDADES</a>
+        <a href="../index_01.php#top10">TOP 10</a>
+        <a href="../index_01.php#eventos">EVENTOS</a>
+        <a href="../index_01.php#generos">GÊNEROS</a>
     </nav>
     <div class="header-right">
         <div class="user-icon">
@@ -56,7 +56,7 @@
     <div class="footer-content-wrapper">
         <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
         <div class="footer-links">
-            <a href="../index.php">INÍCIO</a>
+            <a href="../index_01.php">INÍCIO</a>
             <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
         </div>
         <div class="footer-info">
