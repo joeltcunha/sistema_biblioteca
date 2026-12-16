@@ -1,0 +1,2 @@
+idUsuario,ra,nome,email,telefone,senha_hash,aceitou_termo,aceitou_notificacoes,aceitou_novidades,createdAt,updatedAt,idTurmas
+1,15876201,"Joel Teixeira da Cunha",joel.cunha@educacao.mg.gov.br,"(31) 99541-5660",$2y$12$O/DnXerxeHI8qnhNufIMwOSK8Ei1RGnpJoHz/squpcrmF8.U3kFYG,1,1,1,"2026-12-04 13:21:09",NULL,1
