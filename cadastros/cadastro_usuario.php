@@ -37,18 +37,18 @@ include '../php/includes/conexao.php';
     <h1>EEMLMB</h1>
   </div>
   <nav>
-    <a href="../index.php">INÍCIO</a>
+    <a href="../index_01.php">INÍCIO</a>
     <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-    <a href="../index.php#novidades">NOVIDADES</a>
-    <a href="../index.php#top10">TOP 10</a>
-    <a href="../index.php#eventos">EVENTOS</a>
-    <a href="../index.php#generos">GÊNEROS</a>
+    <a href="../index_01.php#novidades">NOVIDADES</a>
+    <a href="../index_01.php#top10">TOP 10</a>
+    <a href="../index_01.php#eventos">EVENTOS</a>
+    <a href="../index_01.php#generos">GÊNEROS</a>
   </nav>
   <div class="header-right">
     <div class="user-icon">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
     </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram%20(1).png" alt="Instagram" class="header-insta"></a>
+    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram_1.png" alt="Instagram" class="header-insta"></a>
   </div>
 </header>
 
@@ -126,7 +126,7 @@ include '../php/includes/conexao.php';
     </div>
 
     <div class="cad-buttons">
-      <button type="reset" class="btn-cancel">Cancelar</button>
+      <button type="reset" class="btn-cancel" id="btn-cancel">Cancelar</button>
       <button type="submit" class="btn-submit">Cadastrar</button>
     </div>
   </form>
@@ -136,7 +136,7 @@ include '../php/includes/conexao.php';
   <div class="footer-content-wrapper">
     <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
     <div class="footer-links">
-      <a href="../index.php">INÍCIO</a>
+      <a href="../index_01.php">INÍCIO</a>
       <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
     </div>
     <div class="footer-info">
@@ -145,13 +145,18 @@ include '../php/includes/conexao.php';
     </div>
   </div>
   <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram%20(1).png" alt="Instagram"></a>
+    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram_1.png" alt="Instagram"></a>
     <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
     <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
   </div>
 </footer>
 
 <script>
+
+   document.getElementById('btn-cancel').addEventListener('click', function() {
+        window.location.href = '../processos/login.php';
+   });
+
   const telefone = document.getElementById('telefone');
 
   telefone.addEventListener('input', function () {

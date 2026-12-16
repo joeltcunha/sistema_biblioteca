@@ -64,7 +64,7 @@ try {
         <h1>EEMLMB</h1>
     </div>
     <nav>
-        <a href="../index.php">INÍCIO</a>
+        <a href="../index_01.php">INÍCIO</a>
         <a href="minha_estante.php">MINHA ESTANTE</a>
         <a href="historico.php">HISTÓRICO</a>
         <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
@@ -80,7 +80,7 @@ try {
             </a>
         </div>
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram da Escola" class="header-insta">
+            <img src="../imgs/instagram_1.png" alt="Instagram da Escola" class="header-insta">
         </a>
     </div>
 </header>
@@ -132,7 +132,7 @@ try {
     <div class="footer-content-wrapper">
         <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
         <div class="footer-links">
-            <a href="../index.php">INÍCIO</a>
+            <a href="../index_01.php">INÍCIO</a>
             <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
         </div>
         <div class="footer-info">
@@ -143,7 +143,7 @@ try {
 
     <div class="footer-social">
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer" title="Instagram da Escola">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram">
+            <img src="../imgs/instagram_1.png" alt="Instagram">
         </a>
         <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer" title="Facebook da Escola">
             <img src="../imgs/facebook.png" alt="Facebook">

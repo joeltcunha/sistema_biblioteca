@@ -52,6 +52,7 @@ CREATE TABLE `Livros` (
   `updatedAt` TIMESTAMP NULL,
   `idEditora` INT,
   `idUF` INT,
+  `novidade` char(1),
   FOREIGN KEY (`idEditora`) REFERENCES `Editora` (`idEditora`),
   FOREIGN KEY (`idUF`) REFERENCES `UF` (`idUF`),
   PRIMARY KEY (`idLivro`)
@@ -324,7 +325,7 @@ CREATE TABLE `Genero_has_Livros` (
  
 
 -- INSERT INTO Autor(nome_autor) VALUE ("José de Alencar"),("Guimarães Rosa"),("Ailton Krenak"),("Machado de Assis"),("Clarice Lispector");
-INSERT INTO Autor (`nome_autor`) VALUES ('Machado de Assis'),('Clarice Lispector'),('George Orwell'),('J.K. Rowling'),('Stephen King'),('Agatha Christie'),('Morgan Housel'),('James Clear'),('Isaac Asimov'),('J.R.R. Tolkien'),('Frank Herbert'),('Raphael Montes'),('Robert Kiyosaki'),('Jorge Amado'),('Yuval Noah Harari'),('Antoine de Saint-Exupéry'),('Gabriel García Márquez'),('Suzanne Collins'),('Fiódor Dostoiévski'),('Gustavo Cerbasi');
+-- INSERT INTO Autor (`nome_autor`) VALUES ('Machado de Assis'),('Clarice Lispector'),('George Orwell'),('J.K. Rowling'),('Stephen King'),('Agatha Christie'),('Morgan Housel'),('James Clear'),('Isaac Asimov'),('J.R.R. Tolkien'),('Frank Herbert'),('Raphael Montes'),('Robert Kiyosaki'),('Jorge Amado'),('Yuval Noah Harari'),('Antoine de Saint-Exupéry'),('Gabriel García Márquez'),('Suzanne Collins'),('Fiódor Dostoiévski'),('Gustavo Cerbasi');
 -- INSERT INTO Tradutor(nome_tradutor) VALUE ("Jório Dauster"),("Silvia Massimini Felix");
 
 INSERT INTO UF (uf) VALUES 
@@ -332,21 +333,21 @@ INSERT INTO UF (uf) VALUES
 ('MA'), ('MT'), ('MS'), ('MG'), ('PA'), ('PB'), ('PR'), ('PE'), ('PI'), 
 ('RJ'), ('RN'), ('RS'), ('RO'), ('RR'), ('SC'), ('SP'), ('SE'), ('TO');
 
-INSERT INTO Editora (nome_editora) VALUES ('Companhia das Letras'), ('Intrínseca'),('Rocco'), ('Record'), ('Aleph'), ('Sextante'), ('HarperCollins'), ('Principis');
+-- INSERT INTO Editora (nome_editora) VALUES ('Companhia das Letras'), ('Intrínseca'),('Rocco'), ('Record'), ('Aleph'), ('Sextante'), ('HarperCollins'), ('Principis');
 
-INSERT INTO Genero (nome_genero) VALUES ('Romance'), ('Ficção Científica'), ('Fantasia'), ('Suspense'), ('Terror'), ('Finanças'), ('Autoajuda'), ('Clássicos');
+-- INSERT INTO Genero (nome_genero) VALUES ('Romance'), ('Ficção Científica'), ('Fantasia'), ('Suspense'), ('Terror'), ('Finanças'), ('Autoajuda'), ('Clássicos');
 
 INSERT INTO Categoria (nome_categoria) VALUES ('Kits'), ('Notebooks'), ('Controle remoto'), ('Microfone'), ('Rádio portátil'), ('Cabo HDMI'), ('Adaptadores');
 
-INSERT INTO Turmas (turma) VALUES ('1NTI'), ('2NTI'), ('3NTI');
+-- INSERT INTO Turmas (turma) VALUES ('1NTI'), ('2NTI'), ('3NTI');
 
 INSERT INTO tipoUsuarios (tipo_usuario) VALUES ('Professor'), ('Secretário'),('Coordenador'), ('Vice-Diretor'), ('Diretor'), ('Supervisor'), ('Financeiro'), ('ASBs'), ('RH'), ('Secretaria');
 
 INSERT INTO Material(nome, createdAt, idCategoria) VALUES ("Kit informática", NOW(), 1);
 
-INSERT INTO itensAcompanham(idMaterial,item) VALUES (1,"Controle do Ar"),(1,"Controle do Projetor");
-
-INSERT INTO CadastroBibliotecarias (nome_bibliotecaria, email, senha_hash, createdAt) VALUES ('Rubia', 'rubia@biblioteca.com','$2a$12$hashExemplo',  NOW());
+INSERT INTO itensAcompanham(idMaterial,item) VALUES (1,"Controle do Ar, Controle do Projetor");
+/*
+INSERT INTO CadastroBibliotecarias (nome_bibliotecaria, email, senha_hash, createdAt) VALUES ('Bibliotecaria Exemplo', 'bibliotecaria@exemplo','$2y$12$pUMw4WMgEqieauKsPOCg6.yM2oLtPsxy1L0kXMcaDELxdPvYSZ2A2',  NOW());
 
 INSERT INTO CadastroAlunos (ra, nome, email, telefone, senha_hash, aceitou_termo, aceitou_notificacoes, aceitou_novidades, createdAt, idTurmas)
 VALUES (12345, 'Lucas Oliveira', 'lucas@email.com', '11999998888', '$2a$12$hashExemplo', 1, 1, 0, NOW(), 1),
@@ -405,7 +406,7 @@ INSERT INTO `Genero_has_Livros` (`idGenero`, `idLivro`) VALUES
 (2, 18), (3, 18), -- Jogos Vorazes: Ficção Científica, Fantasia
 (8, 19), (4, 19), -- Crime e Castigo: Clássicos, Suspense
 (6, 20);          -- Casais Inteligentes: Finanças
-
+*/
 INSERT INTO `Eventos`(`titulo`, `local_evento`, `data_inicial`, `data_final`, `horario_inicial`, `descricao`, `ingresso_url`, `capa_url`) VALUES
 ('Exposição "Agripa Vasconcelos - 130 anos: entre sagas e memórias"', 'Praça da Liberdade, 21 - Savassi (2º andar)', '2026-04-09', '2026-06-30', '08:00:00', 'A mostra apresenta aspectos da vida e da obra de Agripa Vasconcelos, reunindo memórias, narrativas e parte de sua produção literária que marcou gerações.', '', 'https://www.bibliotecapublica.mg.gov.br/wp-content/uploads/2026/03/Agripa-Vasconcelos-cartaz-724x1024.png'),
 ('17ª Noite Mineira de Museus e Bibliotecas', 'Praça da Liberdade, 21, Setor de Obras Raras e Coleções Especiais.', '2026-06-18', '2026-06-18', '19:00:00', 'O evento promete reunir editores, livreiros, autores consagrados e novos talentos em uma programação que inclui lançamentos, debates e palestras, fortalecendo o diálogo entre leitores e criadores.', '', 'https://www.bibliotecapublica.mg.gov.br/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-11-at-11.51.16-768x960.jpeg'),
@@ -554,6 +555,7 @@ SELECT idEmprestimoLivro, data_entrega FROM emprestimoLivro WHERE data_devolucao
 SELECT COUNT(idEmprestimoLivro) FROM emprestimoLivro WHERE idLivro = 5 AND data_devolucao_real IS NULL;
 SELECT MIN(data_entrega) AS data_disponivel FROM emprestimoLivro WHERE idLivro = 1 AND data_devolucao_real IS NULL;
 */
+
 SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;

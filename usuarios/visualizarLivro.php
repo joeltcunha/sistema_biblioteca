@@ -161,7 +161,7 @@ try {
             </a>
         </div>
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram da Escola" class="header-insta">
+            <img src="../imgs/instagram_1.png" alt="Instagram da Escola" class="header-insta">
         </a>
     </div>
 </header>
@@ -219,7 +219,7 @@ try {
             <div class="form-row">
                 <div class="form-group">
                     <label for="disponibilidade">Data Disponível</label>
-                    <?php if($livro['status'] == 1): ?>
+                    <?php if($livro['status'] != 0): ?>
                     <input type="text" id="disponibilidade" class="mock-input" value="<?= $livro['data_disponivel'] ?? 'Hoje' ?>" readonly>
                     <?php else: ?>
                     <input type="text" id="disponibilidade" class="mock-input" value="Livro Inativo" readonly>
@@ -244,7 +244,7 @@ try {
 
     <div class="action-buttons">
         <button type="button" id="btnVoltar" class="btn btn-sair">Voltar</button>
-        <?php if($livro['status'] == 1): ?>
+        <?php if($livro['status'] != 0): ?>
         <button type="button" id="btnReservar" class="btn btn-reservar">Reservar</button>
         <?php else: ?>
         <button type="button" id="btnInativo" class="btn btn-reservar" style="background-color: #ccc; cursor: not-allowed;" disabled>Livro Inativo</button>
@@ -323,7 +323,7 @@ try {
 
     <div class="footer-social">
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer" title="Instagram da Escola">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram">
+            <img src="../imgs/instagram_1.png" alt="Instagram">
         </a>
         <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer" title="Facebook da Escola">
             <img src="../imgs/facebook.png" alt="Facebook">
@@ -345,7 +345,7 @@ try {
         window.location.href = '../processos/index.php';
     });
     
-    if(<?= json_encode($livro['status'] == 1) ?>) {
+    if(<?= json_encode($livro['status'] != 0) ?>) {
         const btnReservar = document.getElementById('btnReservar').addEventListener('click', function() {
             if(<?= json_encode($login) ?>) {
                 window.location.href = '../php/processos/reservar.php?idLivro=<?= $livro['idLivro'] ?>';
