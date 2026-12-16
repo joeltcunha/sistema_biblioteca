@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION['nome'] = $bibliotecaria['nome_bibliotecaria'];
                 $_SESSION['bibliotecaria'] = true;
                 $_SESSION['login'] = true;
-                header("Location: ../../processos/emprestimo_livro.php");
+                header("Location: ../../processos/emlivro.php");
                 exit();
             } else {
                 echo "Email ou senha incorretos.";

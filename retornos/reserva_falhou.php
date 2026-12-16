@@ -32,7 +32,7 @@
             </a>
         </div>
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram da Escola" class="header-insta">
+            <img src="../imgs/instagram_1.png" alt="Instagram da Escola" class="header-insta">
         </a>
     </div>
 </header>
@@ -64,7 +64,7 @@
 
     <div class="footer-social">
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer" title="Instagram da Escola">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram">
+            <img src="../imgs/instagram_1.png" alt="Instagram">
         </a>
         <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer" title="Facebook da Escola">
             <img src="../imgs/facebook.png" alt="Facebook">

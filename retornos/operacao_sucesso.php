@@ -26,7 +26,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
         <a href="../index.php">INÍCIO</a>
         <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
         <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
-        <a href="../processos/emprestimo_livro.php">EMPRÉSTIMOS</a>
+        <a href="../processos/emlivro.php">EMPRÉSTIMOS</a>
     </nav>
     <div class="header-right">
         <div class="user-icon">
@@ -39,14 +39,14 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
             </a>
         </div>
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram da Escola" class="header-insta">
+            <img src="../imgs/instagram_1.png" alt="Instagram da Escola" class="header-insta">
         </a>
     </div>
 </header>
 <div class="admin-layout">
     <aside class="admin-sidebar">
     <div class="sidebar-item">BEM VINDO (A) <?php echo isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</div>
-        <a href="../processos/emprestimo_livro.php" class="sidebar-item">EMPRÉSTIMO DE LIVRO</a>
+        <a href="../processos/emlivro.php" class="sidebar-item">EMPRÉSTIMO DE LIVRO</a>
         <a href="../processos/emprestimo_eletronicos.php" class="sidebar-item">EMPRÉSTIMO DE ITENS ELETRÔNICOS E KITS</a>
         <a href="../processos/devolucao.php" class="sidebar-item">DEVOLUÇÃO DE LIVRO</a>
         <a href="../processos/verificar_pendencias.php" class="sidebar-item">PENDÊNCIAS DE ALUNO</a>
@@ -57,7 +57,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
             <h2 class="page-title">Operação realizada com sucesso</h2>
             <p>A operação foi concluída com sucesso, clique em "Continuar" para prosseguir.</p>
             <div class="msg-action">
-                <button type="button" class="btn-blue" onclick="window.location.href='../processos/emprestimo_livro.php'">Continuar</button>
+                <button type="button" class="btn-blue" onclick="window.location.href='../processos/emlivro.php'">Continuar</button>
             </div>
         </div>
     </main>
@@ -78,7 +78,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
 
     <div class="footer-social">
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer" title="Instagram da Escola">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram">
+            <img src="../imgs/instagram_1.png" alt="Instagram">
         </a>
         <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer" title="Facebook da Escola">
             <img src="../imgs/facebook.png" alt="Facebook">

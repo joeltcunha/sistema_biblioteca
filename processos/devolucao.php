@@ -37,7 +37,7 @@ try {
     <a href="../index_01.php">INÍCIO</a>
     <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
     <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
-    <a href="emprestimo_livro.php">EMPRÉSTIMOS</a>
+    <a href="emlivro.php">EMPRÉSTIMOS</a>
   </nav>
   <div class="header-right">
     <div class="user-icon">
@@ -49,14 +49,14 @@ try {
         </svg>
       </a>
     </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram%20(1).png" alt="Instagram" class="header-insta"></a>
+    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram_1.png" alt="Instagram" class="header-insta"></a>
   </div>
 </header>
 
 <div class="admin-layout">
   <aside class="admin-sidebar">
     <div class="sidebar-item">BEM VINDO (A) <?php echo isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</div>
-    <a href="emprestimo_livro.php" class="sidebar-item">EMPRÉSTIMO DE LIVRO</a>
+    <a href="emlivro.php" class="sidebar-item">EMPRÉSTIMO DE LIVRO</a>
     <a href="emprestimo_eletronicos.php" class="sidebar-item">EMPRÉSTIMO DE ITENS ELETRÔNICOS E KITS</a>
     <a href="devolucao.php" class="sidebar-item active">DEVOLUÇÃO DE LIVRO</a>
     <a href="verificar_pendencias.php" class="sidebar-item">PENDÊNCIAS DE ALUNO</a>
@@ -127,7 +127,7 @@ try {
     </div>
   </div>
   <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram%20(1).png" alt="Instagram"></a>
+    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram_1.png" alt="Instagram"></a>
     <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
     <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
   </div>

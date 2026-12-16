@@ -45,7 +45,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
     <a href="../index.php">INÍCIO</a>
     <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
     <a href="cadastro_livro.php">CADASTROS</a>
-    <a href="../processos/emprestimo_livro.php">EMPRÉSTIMOS</a>
+    <a href="../processos/emlivro.php">EMPRÉSTIMOS</a>
   </nav>
   <div class="header-right">
     <div class="user-icon">
@@ -57,7 +57,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
         </svg>
       </a>
     </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram%20(1).png" alt="Instagram" class="header-insta"></a>
+    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram_1.png" alt="Instagram" class="header-insta"></a>
   </div>
 </header>
 
@@ -124,7 +124,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibli
     </div>
   </div>
   <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram%20(1).png" alt="Instagram"></a>
+    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram_1.png" alt="Instagram"></a>
     <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
     <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
   </div>

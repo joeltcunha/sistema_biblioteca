@@ -80,7 +80,7 @@ try {
             </a>
         </div>
         <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer">
-            <img src="../imgs/instagram%20(1).png" alt="Instagram" class="header-insta">
+            <img src="../imgs/instagram_1.png" alt="Instagram" class="header-insta">
         </a>
     </div>
 </header>
@@ -152,7 +152,7 @@ try {
     </div>
 
     <div class="footer-social">
-        <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram%20(1).png" alt="Instagram"></a>
+        <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram_1.png" alt="Instagram"></a>
         <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
         <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
     </div>
