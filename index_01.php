@@ -11,7 +11,7 @@ try {
     <title>Sistema Bilbioteca - E.E. Maria Luiza Miranda Bastos</title>
 </head>
 <body>
-<?php include "php/includes/header.php"?>
+<?php include "php/includes/header_inicial.php"?>
 
 <main>
 <!--    CARROSSEL-->
@@ -29,7 +29,7 @@ try {
             inner join livros L on AL.idLivro = L.idLivro
             inner join autor A on AL.idAutor = A.idAutor
             inner join editora ED on ED.idEditora = L.idEditora
-            where L.status = '2' limit 10;";
+            where L.novidade = '1' limit 10;";
 
     $result = $conn->query($sql);
     $livros = [];
@@ -52,7 +52,7 @@ try {
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item footer-card">
                                 <a href="<?= "usuarios/visualizarLivro.php?idLivro=" . $linha['idLivro'] ?>"
-                                   class="btn w-100 m-auto p-1"><p>Leia mais...</p></a>
+                                   class="btn w-100 m-auto fs-4 p-1"><p>Leia mais...</p></a>
                             </li>
                         </ul>
                     </div>
@@ -116,7 +116,7 @@ try {
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item footer-card">
                             <a href="<?= "usuarios/visualizarLivro.php?idLivro=" . $linha_top10['idLivro'] ?>"
-                               class="btn w-100 m-auto p-1"><p>Leia mais...</p></a>
+                               class="btn w-100 m-auto fs-4 p-1"><p>Leia mais...</p></a>
                         </li>
                     </ul>
                 </div>
@@ -136,7 +136,7 @@ try {
 </section>
 
   <!-- SEÇÃO 3: EVENTOS -->
-  <section id="">
+  <section id="eventos">
       <h3 class="section-subtitle">Eventos</h3>
       <div class="container-fluid">
           <div class="card-group justify-content-around">
@@ -179,422 +179,406 @@ try {
 
 
       <br>
-      <hr>
 
   <!-- SEÇÃO 4: CATEGORIAS E FILTROS -->
-  <section id="categorias">
-    <select class="genre-select">
-      <option value="1">Selecione o Gênero</option>
-      <option value="2">Fantasia</option>
-      <option value="3">Suspense</option>
-      <option value="4">Terror</option>
-      <option value="5">Finanças</option>
-      <option value="6">Autoajuda</option>
-    </select>
-
-    <!-- Grid inicial sob o selector -->
-    <div class="books-grid">
-      <div class="book-card">
-        <div class="book-card-title">A Hora da Estrela</div>
-        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">O Cortiço</div>
-        <img src="imgs/o_cortico.jpg" alt="O Cortiço" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Quarto de Despejo</div>
-        <img src="imgs/quarto_de_despejo.jpg" alt="Quarto de Despejo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Vidas Secas</div>
-        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Dom Casmurro</div>
-        <img src="imgs/dom_casmurro.jpg" alt="Dom Casmurro" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-    </div>
-
-    <!-- FANTASIA -->
-    <h3 class="section-subtitle">Fantasia</h3>
-    <div class="books-grid">
-      <div class="book-card">
-        <div class="book-card-title">Capitães de Areia</div>
-        <img src="imgs/capitaes_da_areia.jpg" alt="Capitães de Areia" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Sobrevivendo ao Racismo</div>
-        <img src="imgs/sovrevivendo_ao_racismo.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Ideias para Adiar o Fim do Mundo</div>
-        <img src="imgs/ideias_para_adiar_o_fim_do_mundo.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Vidas Secas</div>
-        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">A Hora da Estrela</div>
-        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-    </div>
-
-    <!-- SUSPENSE -->
-    <h3 class="section-subtitle">Suspense</h3>
-    <div class="books-grid">
-      <div class="book-card">
-        <div class="book-card-title">Quarto de Despejo</div>
-        <img src="imgs/quarto_de_despejo.jpg" alt="Quarto de Despejo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Sentimento do Mundo</div>
-        <img src="imgs/sentimento_do_mundo.jpg" alt="Sentimento do Mundo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Senhora</div>
-        <img src="imgs/senhora.jpg" alt="Senhora" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Dom Casmurro</div>
-        <img src="imgs/dom_casmurro.jpg" alt="Dom Casmurro" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">O Cortiço</div>
-        <img src="imgs/o_cortico.jpg" alt="O Cortiço" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-    </div>
-
-    <!-- TERROR -->
-    <h3 class="section-subtitle">Terror</h3>
-    <div class="books-grid">
-      <div class="book-card">
-        <div class="book-card-title">Capitães de Areia</div>
-        <img src="imgs/capitaes_da_areia.jpg" alt="Capitães de Areia" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Sobrevivendo ao Racismo</div>
-        <img src="imgs/sovrevivendo_ao_racismo.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Ideias para Adiar o Fim do Mundo</div>
-        <img src="imgs/ideias_para_adiar_o_fim_do_mundo.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Vidas Secas</div>
-        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">A Hora da Estrela</div>
-        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-    </div>
-
-    <!-- FINANÇAS -->
-    <h3 class="section-subtitle">Finanças</h3>
-    <div class="books-grid">
-      <div class="book-card">
-        <div class="book-card-title">Quarto de Despejo</div>
-        <img src="imgs/quarto_de_despejo.jpg" alt="Quarto de Despejo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Sentimento do Mundo</div>
-        <img src="imgs/sentimento_do_mundo.jpg" alt="Sentimento do Mundo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Senhora</div>
-        <img src="imgs/senhora.jpg" alt="Senhora" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Dom Casmurro</div>
-        <img src="imgs/dom_casmurro.jpg" alt="Dom Casmurro" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">O Cortiço</div>
-        <img src="imgs/o_cortico.jpg" alt="O Cortiço" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-    </div>
-
-    <!-- AUTOAJUDA -->
-    <h3 class="section-subtitle">Autoajuda</h3>
-    <div class="books-grid">
-      <div class="book-card">
-        <div class="book-card-title">Capitães de Areia</div>
-        <img src="imgs/capitaes_da_areia.jpg" alt="Capitães de Areia" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Sobrevivendo ao Racismo</div>
-        <img src="imgs/sovrevivendo_ao_racismo.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Ideias para Adiar o Fim do Mundo</div>
-        <img src="imgs/ideias_para_adiar_o_fim_do_mundo.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">Vidas Secas</div>
-        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-
-      <div class="book-card">
-        <div class="book-card-title">A Hora da Estrela</div>
-        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">
-        <div class="book-card-details">
-          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>
-          <p><strong>Autor:</strong> Jorge Amado</p>
-          <p><strong>Gênero:</strong> Romance</p>
-          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>
-        </div>
-        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>
-      </div>
-    </div>
-  </section>
+<!--  <section id="categorias">-->
+<!--    <select class="genre-select">-->
+<!--      <option value="1">Selecione o Gênero</option>-->
+<!--      <option value="2">Fantasia</option>-->
+<!--      <option value="3">Suspense</option>-->
+<!--      <option value="4">Terror</option>-->
+<!--      <option value="5">Finanças</option>-->
+<!--      <option value="6">Autoajuda</option>-->
+<!--    </select>-->
+<!---->
+<!--     Grid inicial sob o selector -->
+<!--    <div class="books-grid">-->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">A Hora da Estrela</div>-->
+<!--        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">O Cortiço</div>-->
+<!--        <img src="imgs/o_cortico.jpg" alt="O Cortiço" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Quarto de Despejo</div>-->
+<!--        <img src="imgs/quarto_de_despejo.jpg" alt="Quarto de Despejo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Vidas Secas</div>-->
+<!--        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Dom Casmurro</div>-->
+<!--        <img src="imgs/dom_casmurro.jpg" alt="Dom Casmurro" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!--    </div>-->
+<!---->
+<!--    FANTASIA -->
+<!--    <h3 class="section-subtitle">Fantasia</h3>-->
+<!--    <div class="books-grid">-->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Capitães de Areia</div>-->
+<!--        <img src="imgs/capitaes_da_areia.jpg" alt="Capitães de Areia" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Sobrevivendo ao Racismo</div>-->
+<!--        <img src="imgs/sovrevivendo_ao_racismo.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Ideias para Adiar o Fim do Mundo</div>-->
+<!--        <img src="imgs/ideias_para_adiar_o_fim_do_mundo.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Vidas Secas</div>-->
+<!--        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">A Hora da Estrela</div>-->
+<!--        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!--    </div>-->
+<!---->
+<!--    SUSPENSE -->
+<!--    <h3 class="section-subtitle">Suspense</h3>-->
+<!--    <div class="books-grid">-->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Quarto de Despejo</div>-->
+<!--        <img src="imgs/quarto_de_despejo.jpg" alt="Quarto de Despejo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Sentimento do Mundo</div>-->
+<!--        <img src="imgs/sentimento_do_mundo.jpg" alt="Sentimento do Mundo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Senhora</div>-->
+<!--        <img src="imgs/senhora.jpg" alt="Senhora" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Dom Casmurro</div>-->
+<!--        <img src="imgs/dom_casmurro.jpg" alt="Dom Casmurro" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">O Cortiço</div>-->
+<!--        <img src="imgs/o_cortico.jpg" alt="O Cortiço" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!--    </div>-->
+<!---->
+<!--    TERROR -->
+<!--    <h3 class="section-subtitle">Terror</h3>-->
+<!--    <div class="books-grid">-->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Capitães de Areia</div>-->
+<!--        <img src="imgs/capitaes_da_areia.jpg" alt="Capitães de Areia" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Sobrevivendo ao Racismo</div>-->
+<!--        <img src="imgs/sovrevivendo_ao_racismo.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Ideias para Adiar o Fim do Mundo</div>-->
+<!--        <img src="imgs/ideias_para_adiar_o_fim_do_mundo.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Vidas Secas</div>-->
+<!--        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">A Hora da Estrela</div>-->
+<!--        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!--    </div>-->
+<!---->
+<!--    FINANÇAS -->
+<!--    <h3 class="section-subtitle">Finanças</h3>-->
+<!--    <div class="books-grid">-->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Quarto de Despejo</div>-->
+<!--        <img src="imgs/quarto_de_despejo.jpg" alt="Quarto de Despejo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Sentimento do Mundo</div>-->
+<!--        <img src="imgs/sentimento_do_mundo.jpg" alt="Sentimento do Mundo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Senhora</div>-->
+<!--        <img src="imgs/senhora.jpg" alt="Senhora" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Dom Casmurro</div>-->
+<!--        <img src="imgs/dom_casmurro.jpg" alt="Dom Casmurro" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">O Cortiço</div>-->
+<!--        <img src="imgs/o_cortico.jpg" alt="O Cortiço" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!--    </div>-->
+<!---->
+<!--    AUTOAJUDA -->
+<!--    <h3 class="section-subtitle">Autoajuda</h3>-->
+<!--    <div class="books-grid">-->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Capitães de Areia</div>-->
+<!--        <img src="imgs/capitaes_da_areia.jpg" alt="Capitães de Areia" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Sobrevivendo ao Racismo</div>-->
+<!--        <img src="imgs/sovrevivendo_ao_racismo.jpg" alt="Sobrevivendo ao Racismo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Ideias para Adiar o Fim do Mundo</div>-->
+<!--        <img src="imgs/ideias_para_adiar_o_fim_do_mundo.jpg" alt="Ideias para Adiar o Fim do Mundo" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">Vidas Secas</div>-->
+<!--        <img src="imgs/vidas_secas.jpg" alt="Vidas Secas" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="book-card">-->
+<!--        <div class="book-card-title">A Hora da Estrela</div>-->
+<!--        <img src="imgs/a_hora_da_estrela.jpg" alt="A Hora da Estrela" class="book-card-cover">-->
+<!--        <div class="book-card-details">-->
+<!--          <p class="desc">Descrição: Capitães da Areia, de Jorge Amado, retrata o cotidiano de meninos de rua em Salvador. Unidos pela sobrevivência, eles praticam furtos, enfrentam preconceitos e buscam liberdade em uma sociedade desigual.</p>-->
+<!--          <p><strong>Autor:</strong> Jorge Amado</p>-->
+<!--          <p><strong>Gênero:</strong> Romance</p>-->
+<!--          <a href="usuarios/visualizarLivro.php" class="read-more">Leia mais...</a>-->
+<!--        </div>-->
+<!--        <a href="usuarios/visualizarLivro.php" class="btn-reservar-card">Quero pegar</a>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </section>-->
 </main>
 
-<footer>
-  <div class="footer-content-wrapper">
-    <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
-    <div class="footer-links">
-      <a href="index.php">INÍCIO</a>
-      <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
-    </div>
-    <div class="footer-info">
-      Rua São José do Jacuri, 60 - Planalto - Belo Horizonte - MG | CEP 31720-370 | (31) 3443 7477<br>
-      ©2026 E.E. MLMB. Todos os direitos reservados.
-    </div>
-  </div>
-  <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="imgs/instagram (1).png" alt="Instagram"></a>
-    <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="imgs/facebook.png" alt="Facebook"></a>
-    <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="imgs/whastapp.png" alt="WhatsApp"></a>
-  </div>
-</footer>
+<?php
+include "php/includes/footer.php";
+?>
 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
