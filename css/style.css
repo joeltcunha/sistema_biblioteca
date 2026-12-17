@@ -652,9 +652,9 @@ footer h4 {
 
 .admin-content {
     flex: 1;
-    padding: 40px;
+    padding: 5px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
 }
 .form-container {

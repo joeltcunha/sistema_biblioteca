@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<?php
+include '../php/includes/head_main.php';
+?>
+    <link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
+    <link rel="stylesheet" href="../css/style_new.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+
   <title>Empréstimo de Livro</title>
-  <link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
-  <link rel="stylesheet" href="../css/style.css">
+
 </head>
 <?php
 
@@ -36,30 +38,10 @@ try {
 ?>
 <body class="body-processo">
 
-<header>
-  <div class="header-left">
-    <img src="../imgs/Ellipse%203.png" alt="Logo EEMLMB" class="logo">
-    <h1>EEMLMB</h1>
-  </div>
-  <nav>
-    <a href="../index.php">INÍCIO</a>
-    <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-    <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
-    <a href="emlivro.php">EMPRÉSTIMOS</a>
-  </nav>
-  <div class="header-right">
-    <div class="user-icon">
-      <a href="../php/processos/logout.php" title="Sair" aria-label="Sair" onclick="return confirm('Deseja realmente sair?')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-          <polyline points="16 17 21 12 16 7"></polyline>
-          <line x1="21" y1="12" x2="9" y2="12"></line>
-        </svg>
-      </a>
-  </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram_1.png" alt="Instagram" class="header-insta"></a>
-  </div>
-</header>
+<?php
+include '../php/includes/header_biblio.php';
+?>
+
 
 <div class="admin-layout">
   <aside class="admin-sidebar">
@@ -73,53 +55,111 @@ try {
   <main class="admin-content">
     <h2 class="page-title" style="margin-bottom: 25px;">Empréstimo de Livro</h2>
 
-    <form action="../php/processos/emprestar_livro.php" method="POST" class="form-container-processo">
+      <form action="../php/processos/emprestar_livro.php" method="POST" class="">
+          <input type="hidden" id="tabela" name="tabela" value="emprestimoLivro">
 
-      <input type="hidden" id="tabela" name="tabela" value="emprestimoLivro">
+          <div class="row mb-3">
+              <label for="numero" class="col-sm-3 col-form-label">Número do livro:</label>
+              <div class="col-sm-3">
+                  <input type="text" class="form-control" id="numero" name="numero" required>
+              </div>
+          </div>
+          <div class="row mb-3">
+              <label for="titulo" class="col-sm-3 col-form-label">Título do livro:</label>
+              <div class="col-sm-9">
+                  <input type="text" class="form-control" id="titulo" readonly>
+              </div>
+          </div>
+          <div class="row mb-3">
+              <label class="col-sm-3 col-form-label" id="aluno">Aluno:</label>
+              <div class="col-sm-9">
+                  <input type="text" id="aluno" class="form-control" list="alunos-list" required>
+                  <datalist id="alunos-list">
+                      <?php foreach ($alunos as $aluno): ?>
+                          <option data-id="<?= $aluno['idUsuario'] ?>" value="<?= $aluno['nome'] ?>"></option>
+                      <?php endforeach; ?>
+                  </datalist>
+              </div>
+          </div>
 
-      <div class="form-inline-row">
-        <label class="cad-label">Nº</label>
-        <input type="text" class="cad-input" id="numero" name="numero" style="width: 80px;" required>
-        
-        <label class="cad-label" style="margin-left: 10px;">Livro</label>
-        <input type="text" class="cad-input" id="titulo" style="flex: 1;width: 100%" readonly>
-      </div>
+          <input type="hidden" id="idUsuario" name="idUsuario">
 
-      <div class="form-inline-row">
-        <label class="cad-label">Aluno</label>
-        <input type="text" id="aluno" class="cad-input" style="flex: 1;" list="alunos-list" required>
-        <datalist id="alunos-list">
-          <?php foreach ($alunos as $aluno): ?>
-            <option data-id="<?= $aluno['idUsuario'] ?>" value="<?= $aluno['nome'] ?>"></option>
-          <?php endforeach; ?>
-        </datalist>
+          <div class="row mb-3">
+              <label class="col-sm-3 col-form-label">Turma:</label>
+              <div class="col-sm-4">
+                  <select class="form-select" id="turma" name="turma" required>
+                      <option value=""></option>
+                      <?php foreach ($turmas as $turma): ?>
+                      <option value="<?= $turma['idTurmas'] ?>"><?= $turma['turma'] ?></option>
+                      <?php endforeach; ?>
+                  </select>
+              </div>
+          </div>
+          <div class="row mb-3">
+              <label for="data_emprestimo" class="col-sm-3 col-form-label">Data empréstimo:</label>
+              <div class="col-sm-4">
+                  <input type="date" class="form-control" id="data_emprestimo" <?= 'value="' . htmlspecialchars(date('Y-m-d')) . '"'; ?> readonly>
+              </div>
+          </div>
+          <div class="row mb-3">
+              <label for="data_devolucao_prevista" class="col-sm-3 col-form-label">Data máxima para devolução:</label>
+              <div class="col-sm-4">
+                  <input type="date" class="form-control" id="data_devolucao_prevista" <?= 'value="' . htmlspecialchars(date('Y-m-d', strtotime('+7 days'))) . '"'; ?> readonly>
+              </div>
+          </div>
+          <div class="action-buttons">
+              <button type="button" id="btn-cancel" class="btn-cancel">Cancelar</button>
+              <button type="submit" class="btn-submit">Salvar</button>
+          </div>
+      </form>
 
-        <input type="hidden" id="idUsuario" name="idUsuario">
-
-        <label class="cad-label">Turma</label>
-        <select class="cad-input" id="turma" name="turma" style="width: 90px;" required>
-            <option value=""></option>
-            <?php foreach ($turmas as $turma): ?>
-                <option value="<?= $turma['idTurmas'] ?>"><?= $turma['turma'] ?></option>
-            <?php endforeach; ?>
-        </select>
-      </div>
-
-      <div class="form-inline-row">
-        <label class="cad-label" style="margin-left: 5px;">Data empréstimo</label>
-        <input type="date" id="data_emprestimo" class="cad-input" <?= 'value="' . htmlspecialchars(date('Y-m-d')) . '"'; ?> readonly>
-      </div>
-
-      <div class="form-inline-row">
-        <label class="cad-label" style="margin-left: 5px;">Data máxima para Devolução</label>
-        <input type="date" id="data_devolucao_prevista" class="cad-input" <?= 'value="' . htmlspecialchars(date('Y-m-d', strtotime('+7 days'))) . '"'; ?> readonly>
-      </div>
-
-      <div class="action-buttons">
-        <button type="button" id="btn-cancel" class="btn-cancel">Cancelar</button>
-        <button type="submit" class="btn-submit">Salvar</button>
-      </div>
-    </form>
+<!--    <form action="../php/processos/emprestar_livro.php" method="POST" class="form-container-processo">-->
+<!---->
+<!--      <input type="hidden" id="tabela" name="tabela" value="emprestimoLivro">-->
+<!---->
+<!--      <div class="form-inline-row">-->
+<!--        <label class="cad-label">Nº</label>-->
+<!--        <input type="text" class="cad-input" id="numero" name="numero" style="width: 80px;" required>-->
+<!---->
+<!--        <label class="cad-label" style="margin-left: 10px;">Livro</label>-->
+<!--        <input type="text" class="cad-input" id="titulo" style="flex: 1;width: 100%" readonly>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="form-inline-row">-->
+<!--        <label class="cad-label">Aluno</label>-->
+<!--        <input type="text" id="aluno" class="cad-input" style="flex: 1;" list="alunos-list" required>-->
+<!--        <datalist id="alunos-list">-->
+<!--          --><?php //foreach ($alunos as $aluno): ?>
+<!--            <option data-id="--><?php //= $aluno['idUsuario'] ?><!--" value="--><?php //= $aluno['nome'] ?><!--"></option>-->
+<!--          --><?php //endforeach; ?>
+<!--        </datalist>-->
+<!---->
+<!--        <input type="hidden" id="idUsuario" name="idUsuario">-->
+<!---->
+<!--        <label class="cad-label">Turma</label>-->
+<!--        <select class="cad-input" id="turma" name="turma" style="width: 90px;" required>-->
+<!--            <option value=""></option>-->
+<!--            --><?php //foreach ($turmas as $turma): ?>
+<!--                <option value="--><?php //= $turma['idTurmas'] ?><!--">--><?php //= $turma['turma'] ?><!--</option>-->
+<!--            --><?php //endforeach; ?>
+<!--        </select>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="form-inline-row">-->
+<!--        <label class="cad-label" style="margin-left: 5px;">Data empréstimo</label>-->
+<!--        <input type="date" id="data_emprestimo" class="cad-input" --><?php //= 'value="' . htmlspecialchars(date('Y-m-d')) . '"'; ?><!-- readonly>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="form-inline-row">-->
+<!--        <label class="cad-label" style="margin-left: 5px;">Data máxima para Devolução</label>-->
+<!--        <input type="date" id="data_devolucao_prevista" class="cad-input" --><?php //= 'value="' . htmlspecialchars(date('Y-m-d', strtotime('+7 days'))) . '"'; ?><!-- readonly>-->
+<!--      </div>-->
+<!---->
+<!--      <div class="action-buttons">-->
+<!--        <button type="button" id="btn-cancel" class="btn-cancel">Cancelar</button>-->
+<!--        <button type="submit" class="btn-submit">Salvar</button>-->
+<!--      </div>-->
+<!--    </form>-->
   </main>
 </div>
 
