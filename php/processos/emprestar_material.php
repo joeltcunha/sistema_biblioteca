@@ -10,12 +10,8 @@ include("../includes/inserir.php");
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $dados = $_POST;
 
-
     $tabela = $dados['tabela'];
     unset($dados['tabela']);
-
-
-
 
     $dados['createdAt'] = date('Y-m-d H:i:s');
     $dados['horario_emprestimo'] = date('H:i');
@@ -30,8 +26,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $colunas = array_keys($dados);
     $valores = array_values($dados);
-
-    
 
     $idEmprestimo = funcao_insert($colunas, $valores, $tabela);
 

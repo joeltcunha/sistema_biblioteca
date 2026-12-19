@@ -2,7 +2,7 @@
 <project version="4">
   <component name="MessDetector">
     <phpmd_settings>
-      <phpmd_by_interpreter asDefaultInterpreter="true" interpreter_id="11e707c5-9bf7-4342-a0f8-198a3a150128" timeout="30000" />
+      <phpmd_by_interpreter asDefaultInterpreter="true" interpreter_id="141bdade-b54b-4c0e-be7c-04352e2e14fc" timeout="30000" />
     </phpmd_settings>
   </component>
   <component name="MessDetectorOptionsConfiguration">
@@ -17,9 +17,10 @@
   </component>
   <component name="PhpCodeSniffer">
     <phpcs_settings>
-      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="11e707c5-9bf7-4342-a0f8-198a3a150128" timeout="30000" />
+      <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="141bdade-b54b-4c0e-be7c-04352e2e14fc" timeout="30000" />
     </phpcs_settings>
   </component>
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.5" />
   <component name="PhpStanOptionsConfiguration">
     <option name="transferred" value="true" />
   </component>

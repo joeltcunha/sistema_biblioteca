@@ -25,16 +25,13 @@ try {
     while ($linha = $result->fetch_assoc()) {
         $turmas [] = $linha;
     }
-    $sql = "SELECT idUsuario, nome FROM CadastroAlunos ORDER BY nome ASC";
+    $sql = "SELECT idUsuario, nome FROM Cadastroalunos ORDER BY nome ASC";
     $result = $conn->query($sql);
     $alunos = [];
     while ($linha = $result->fetch_assoc()) {
         $alunos [] = $linha;
     }
-    $conn->close();
-} catch (Exception $e) {
-    echo "Erro: " . $e->getMessage();
-}
+
 ?>
 <body class="body-processo">
 
@@ -162,6 +159,16 @@ include '../php/includes/header_biblio.php';
 <!--    </form>-->
   </main>
 </div>
+
+<?php
+$conn->close();
+} catch (Exception $e) {
+    echo "Erro: " . $e->getMessage();
+}
+?>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
 
 <footer>
   <div class="footer-content-wrapper">

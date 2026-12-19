@@ -1,13 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Empréstimo de Itens Eletrônicos e Kits</title>
-  <link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body class="body-processo pagina-eletronicos">
 <?php
 session_start();
 if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibliotecaria']) || !$_SESSION['bibliotecaria']) {
@@ -66,105 +56,107 @@ date_default_timezone_set('America/Sao_Paulo');
         $emprestimo['horario_emprestimo'] = $emprestimo['horario_emprestimo']->format('H:i');
       }
     }
-
-
-    $conn->close();
-  } catch (Exception $e) {
-    echo "Erro: " . $e->getMessage();
-  }
 ?>
-<header>
-  <div class="header-left">
-    <img src="../imgs/Ellipse%203.png" alt="Logo EEMLMB" class="logo">
-    <h1>EEMLMB</h1>
-  </div>
-  <nav>
-    <a href="../index_01.php">INÍCIO</a>
-    <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-    <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
-    <a href="emlivro.php">EMPRÉSTIMOS</a>
-  </nav>
-  <div class="header-right">
-    <div class="user-icon">
-      <a href="../php/processos/logout.php" title="Sair" aria-label="Sair" onclick="return confirm('Deseja realmente sair?')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-          <polyline points="16 17 21 12 16 7"></polyline>
-          <line x1="21" y1="12" x2="9" y2="12"></line>
-        </svg>
-      </a>
-    </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram_1.png" alt="Instagram" class="header-insta"></a>
-  </div>
-</header>
+
+<?php
+include '../php/includes/head_main.php';
+?>
+
+
+<link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
+<link rel="stylesheet" href="../css/style_new.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+
+<title>Empréstimo de Itens Eletrônicos e Kits</title>
+
+</head>
+<body class="body-processo pagina-eletronicos">
+
+<?php
+include '../php/includes/header_biblio.php';
+?>
 
 <div class="admin-layout">
-  <aside class="admin-sidebar">
-    <div class="sidebar-item">BEM VINDO (A) <?php echo isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</div>
-    <a href="emlivro.php" class="sidebar-item">EMPRÉSTIMO DE LIVRO</a>
-    <a href="emprestimo_eletronicos.php" class="sidebar-item active">EMPRÉSTIMO DE ITENS ELETRÔNICOS E KITS</a>
-    <a href="devolucao.php" class="sidebar-item">DEVOLUÇÃO DE LIVRO</a>
-    <a href="verificar_pendencias.php" class="sidebar-item">PENDÊNCIAS DE ALUNO</a>
-  </aside>
+    <aside class="admin-sidebar">
+        <div class="sidebar-item">BEM VINDO (A) <?php echo isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</div>
+        <a href="emlivro.php" class="sidebar-item">EMPRÉSTIMO DE LIVRO</a>
+        <a href="emprestimo_eletronicos.php" class="sidebar-item active">EMPRÉSTIMO DE ITENS ELETRÔNICOS E KITS</a>
+        <a href="devolucao.php" class="sidebar-item">DEVOLUÇÃO DE LIVRO</a>
+        <a href="verificar_pendencias.php" class="sidebar-item">PENDÊNCIAS DE ALUNO</a>
+    </aside>
 
-  <main class="admin-content">
-    <h2 class="page-title" style="margin-bottom: 25px;">Empréstimo e devolução de Itens Eletrônicos e Kits</h2>
+    <main class="admin-content">
+        <h2 class="page-title" style="margin-bottom: 25px;">Empréstimo e devolução de itens eletrônicos e kits</h2>
 
-    <form action="../php/processos/emprestar_material.php" method="POST" class="form-container-processo">
-      <input type="hidden" id="tabela" name="tabela" value="emprestimoMaterial">
-      <div class="form-inline-row">
-        <label class="cad-label" for="input_material">Material</label>
-        <div class="field-tags-wrapper" style="flex: 1;">
-          <div id="tags-material" class="tags-container-inline"></div>
-          <input type="text" id="input_material" class="cad-input input-inline" list="materiais-list" autocomplete="off" aria-required="true">
-        </div>
-        <datalist id="materiais-list">
-          <option value="">Selecione um material</option>
-          <?php foreach ($materiais as $material): ?>
-            <option data-id="<?= $material['idMaterial'] ?>" value="<?= htmlspecialchars($material['nomeMaterial'], ENT_QUOTES, 'UTF-8') ?>"></option>
-          <?php endforeach; ?>
-        </datalist>
-      </div>
+        <form action="../php/processos/emprestar_material.php" method="POST" class="form-container-processo">
+            <input type="hidden" id="tabela" name="tabela" value="emprestimoMaterial">
 
-      <div class="form-inline-row">
-        <label class="cad-label">Professor</label>
-        <input type="text" class="cad-input" id="professor" style="flex: 1;" list="professores-list" autocomplete="off" required>
-        <input type="hidden" id="idCadastroFuncionarios" name="idCadastroFuncionarios">
-        <datalist id="professores-list">
-          <option value="">Selecione um professor</option>
-          <?php foreach ($professores as $professor): ?>
-            <option data-id="<?= $professor['idCadastroFuncionarios'] ?>" value="<?= htmlspecialchars($professor['nome'], ENT_QUOTES, 'UTF-8') ?>"></option>
-          <?php endforeach; ?>
-        </datalist>
-      </div>
+            <div class="row mb-1">
+                <label class="col-sm-3 col-form-label" for="input_material">Material</label>
+                <div class="col-sm-9">
+                    <div id="tags-material" class="tags-container-inline"></div>
+                    <input type="text" id="input_material" class="form-control" list="materiais-list" autocomplete="off" aria-required="true">
+                    <datalist id="materiais-list">
+                        <option value="">Selecione um material</option>
+                        <?php foreach ($materiais as $material): ?>
+                            <option data-id="<?= $material['idMaterial'] ?>" value="<?= htmlspecialchars($material['nomeMaterial'], ENT_QUOTES, 'UTF-8') ?>"></option>
+                        <?php endforeach; ?>
+                    </datalist>
+                </div>
+            </div>
+                <input type="hidden" id="idCadastroFuncionarios" name="idCadastroFuncionarios">
+            <div class="row mb-1">
+                <label class="col-sm-3 col-form-label">Professor</label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control" id="professor" list="professores-list" autocomplete="off" required>
 
-      <div class="form-inline-row">
-        <label class="cad-label">Aluno</label>
-        <input type="text" id="aluno" class="cad-input" style="flex: 1;" list="alunos-list" autocomplete="off">
-        <datalist id="alunos-list">
-          <?php foreach ($alunos as $aluno): ?>
-            <option data-id="<?= $aluno['idUsuario'] ?>" value="<?= htmlspecialchars($aluno['nome']) ?>"></option>
-          <?php endforeach; ?>
-        </datalist>
+                    <datalist id="professores-list">
+                        <option value="">Selecione um professor</option>
+                            <?php foreach ($professores as $professor): ?>
+                        <option data-id="<?= $professor['idCadastroFuncionarios'] ?>" value="<?= htmlspecialchars($professor['nome'], ENT_QUOTES, 'UTF-8') ?>"></option>
+                        <?php endforeach; ?>
+                    </datalist>
+                </div>
+            </div>
+
+            <div class="row mb-1">
+                <label class="col-sm-3 col-form-label">Aluno</label>
+                <div class="col-sm-9">
+                    <input type="text" id="aluno" class="form-control" list="alunos-list" autocomplete="off">
+                    <datalist id="alunos-list">
+                        <?php foreach ($alunos as $aluno): ?>
+                        <option data-id="<?= $aluno['idUsuario'] ?>" value="<?= htmlspecialchars($aluno['nome']) ?>"></option>
+                        <?php endforeach; ?>
+                    </datalist>
+                </div>
+            </div>
+
         <input type="hidden" id="idUsuario" name="idUsuario">
-        
-        <label class="cad-label" style="margin-left: 10px;">Turma</label>
-        <select class="cad-input" id="turma" name="turma" style="width: 90px;">
-          <option value=""></option>
-          <?php foreach ($turmas as $turma): ?>
-            <option value="<?= $turma['turma'] ?>"><?= htmlspecialchars($turma['turma']) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </div>
 
-      <div class="form-inline-row">
-        <label class="cad-label">Horário de Entrega</label>
-        <input type="time" id="horario_emprestimo" name="horario_emprestimo" class="cad-input" readonly value="<?= htmlspecialchars(date('H:i')) ?>">
-      </div>
-      <div class="action-buttons">
-        <button type="button" class="btn-cancel">Cancelar</button>
-        <button type="submit" class="btn-submit">Salvar</button>
-      </div>
+            <div class="row mb-1">
+                <label class="col-sm-3 col-form-label">Turma</label>
+                <div class="col-sm-6">
+                    <select class="form-select" id="turma" name="turma">
+                        <option value=""></option>
+                        <?php foreach ($turmas as $turma): ?>
+                            <option value="<?= $turma['turma'] ?>"><?= htmlspecialchars($turma['turma']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+
+        <div class="row mb-3">
+            <label class="col-sm-3 col-form-label">Horário de Entrega</label>
+            <div class="col-sm-3">
+                <input type="time" id="horario_emprestimo" name="horario_emprestimo" class="form-control" readonly value="<?= htmlspecialchars(date('H:i')) ?>">
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button type="button" class="btn-cancel">Cancelar</button>
+            <button type="submit" class="btn-submit">Salvar</button>
+        </div>
     </form>
 
     <div class="table-box tabela-eletronicos">
@@ -200,26 +192,19 @@ date_default_timezone_set('America/Sao_Paulo');
       </div>
   </main>
 </div>
+<?php
+$conn->close();
+} catch (Exception $e) {
+    echo "Erro: " . $e->getMessage();
+}
+?>
 
-<footer>
-  <div class="footer-content-wrapper">
-    <h4>Escola Estadual Maria Luiza Miranda Bastos</h4>
-    <div class="footer-links">
-      <a href="../index_01.php">INÍCIO</a>
-      <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE A ESCOLA</a>
-    </div>
-    <div class="footer-info">
-      Rua São José do Jacuri, 60 - Planalto - Belo Horizonte - MG | CEP 31720-370 | (31) 3443 7477<br>
-      ©2026 E.E. MLMB. Todos os direitos reservados.
-    </div>
-  </div>
-  <div class="footer-social">
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank" rel="noopener noreferrer"><img src="../imgs/instagram_1.png" alt="Instagram"></a>
-    <a href="https://www.facebook.com/pages/Escola-Estadual-Maria-Luiza-Miranda-Bastos/196619360362700" target="_blank" rel="noopener noreferrer"><img src="../imgs/facebook.png" alt="Facebook"></a>
-    <a href="https://api.whatsapp.com/send?phone=553134437477" target="_blank" rel="noopener noreferrer"><img src="../imgs/whastapp.png" alt="WhatsApp"></a>
-  </div>
-</footer>
+<?php
 
+include '../php/includes/footer_main.php';
+?>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>
   document.querySelector('.btn-cancel').addEventListener('click', function() {
     window.location.href = '../index_01.php';

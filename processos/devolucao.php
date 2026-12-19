@@ -1,19 +1,4 @@
 <?php
-include  '../php/includes/head_main.php';
-?>
-<link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-<link rel="stylesheet" href="../css/style_new.css">
-
-<title>EEMLMB - Login</title>
-
-</head>
-<body class="body-cadastro">
-<?php
-include  '../php/includes/header.php';
-?>
-
-<?php
 session_start();
 if (!isset($_SESSION['login']) || !$_SESSION['login'] || !isset($_SESSION['bibliotecaria']) || !$_SESSION['bibliotecaria']) {
     header("Location: login.php");
@@ -33,30 +18,21 @@ try {
     echo "Erro: " . $e->getMessage();
 }
 ?>
-<header>
-  <div class="header-left">
-    <img src="../imgs/Ellipse%203.png" alt="Logo EEMLMB" class="logo">
-    <h1>EEMLMB</h1>
-  </div>
-  <nav>
-    <a href="../index.php">INÍCIO</a>
-    <a href="https://www.mg.gov.br/instituicao_unidade/escola-estadual-maria-luiza-miranda-bastos" target="_blank" rel="noopener noreferrer">SOBRE</a>
-    <a href="../cadastros/cadastro_livro.php">CADASTROS</a>
-    <a href="emprestimo_livro.php">EMPRÉSTIMOS</a>
-  </nav>
-  <div class="header-right">
-    <div class="user-icon">
-      <a href="../php/processos/logout.php" title="Sair" aria-label="Sair" onclick="return confirm('Deseja realmente sair?')">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-          <polyline points="16 17 21 12 16 7"></polyline>
-          <line x1="21" y1="12" x2="9" y2="12"></line>
-        </svg>
-      </a>
-    </div>
-    <a href="https://www.instagram.com/eemarialuizaoficial/" target="_blank"><img src="../imgs/instagram%20(1).png" alt="Instagram" class="header-insta"></a>
-  </div>
-</header>
+
+<?php
+include  '../php/includes/head_main.php';
+?>
+<link rel="icon" href="../imgs/Ellipse%203.png" type="image/x-icon">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="../css/style_new.css">
+
+<title>EEMLMB - Login</title>
+
+</head>
+<body class="body-cadastro">
+<?php
+include  '../php/includes/header_biblio.php';
+?>
 
 <div class="admin-layout">
   <aside class="admin-sidebar">
@@ -70,35 +46,48 @@ try {
   <main class="admin-content">
     <h2 class="page-title" style="margin-bottom: 25px;">Devolução de Livro</h2>
     
-    <form action="../php/processos/devolver.php" method="POST" class="form-container-processo">
+    <form action="../php/processos/devolver.php" method="POST" class="">
        <input type="hidden" id="tabela" name="tabela" value="emprestimoLivro">
-      <div class="form-inline-row">
-        <label class="cad-label">Nº Registro</label>
-        <input type="text" class="cad-input" id="numero" style="width: 100px;" required>
-        
-        <label class="cad-label" style="margin-left: 10px;">Livro</label>
-
-        <input type="text" id="titulo" class="cad-input" style="flex: 1; readonly" readonly>
+      <div class="row mb-2">
+        <label class="col-sm-3 col-form-label">Número do livro:</label>
+          <div class="col-sm-3">
+              <input type="text" class="form-control" id="numero" required>
+          </div>
       </div>
 
-      <div class="form-inline-row">
-          <label class="cad-label">Aluno</label>
-          <input type="text" id="aluno" class="cad-input" style="flex: 1;" list="alunos-list" autocomplete="off">
-          <datalist id="alunos-list">
-              <?php foreach ($alunos as $aluno): ?>
-                    <option data-id="<?= $aluno['idUsuario'] ?>" value="<?= htmlspecialchars($aluno['nome']) ?>"></option>
-              <?php endforeach; ?>
-          </datalist>
+        <div class="row mb-2">
+            <label class="col-sm-3 col-form-label">Título:</label>
+            <div class="col-sm-9">
+                <input type="text" id="titulo" class="form-control" readonly>
+            </div>
+        </div>
+
+      <div class="row mb-2">
+          <label class="col-sm-3 col-form-label">Aluno</label>
+          <div class="col-sm-9">
+              <input type="text" id="aluno" class="form-control" list="alunos-list" autocomplete="off">
+              <datalist id="alunos-list">
+                  <?php foreach ($alunos as $aluno): ?>
+                      <option data-id="<?= $aluno['idUsuario'] ?>" value="<?= htmlspecialchars($aluno['nome']) ?>"></option>
+                  <?php endforeach; ?>
+              </datalist>
+          </div>
+
           <input type="hidden" id="idUsuario" name="idUsuario">
       </div>
 
-      <div class="form-inline-row">
-        <label class="cad-label">Data Devolução Real</label>
-        <input type="date" id="data_devolucao_real" name="data_devolucao_real" class="cad-input date-input" readonly value="<?= date('Y-m-d') ?>">
-        
-        <label class="cad-label" style="margin-left: 10px;">Situação</label>
-        <input type="text" class="cad-input" id="status_emprestimo" name="status_emprestimo" style="flex: 1;" readonly
-        value="
+      <div class="row mb-2">
+        <label class="col-sm-3 col-form-label">Data Devolução Real</label>
+          <div class="col-sm-9">
+              <input type="date" id="data_devolucao_real" name="data_devolucao_real" class="form-control" readonly value="<?= date('Y-m-d') ?>">
+          </div>
+
+      </div>
+        <div class="row mb-2">
+            <label class="col-sm-3 col-form-label">Situação</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" id="status_emprestimo" name="status_emprestimo" readonly
+                       value="
         <?php if (($_GET['devolucao'] ?? '') === 'sucesso'): ?>
         <?= htmlspecialchars('Devolvido') ?>
         <?php elseif (($_GET['devolucao'] ?? '') === 'renovado'): ?>
@@ -106,7 +95,8 @@ try {
         <?php elseif (($_GET['devolucao'] ?? '') === 'falhou'): ?>
         <?= htmlspecialchars('Não foi possível registrar a devolução') ?>
         <?php endif; ?>">
-      </div>
+            </div>
+        </div>
 
       <div class="action-buttons">
         <button type="button" id="btn-cancel" class="btn-cancel">Cancelar</button>
@@ -120,7 +110,7 @@ try {
 </div>
 
 <?php
-include "../php/includes/footer-main.php";
+include "../php/includes/footer_main.php";
 ?>
 <script>
   document.querySelector('.btn-cancel').addEventListener('click', function() {
